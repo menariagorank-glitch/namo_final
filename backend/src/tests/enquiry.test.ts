@@ -106,7 +106,7 @@ describe('NAMO Hotel Backend Stateless API Test Suite', () => {
 
       expect(response.status).toBe(200);
       expect(response.body.success).toBe(true);
-      expect(response.body.message).toBe('Your enquiry has been sent successfully. Our team will contact you shortly.');
+      expect(response.body.message).toBe('Feature coming soon! Till then, please contact us directly at +91 86902 78979.');
     });
   });
 });

@@ -9,8 +9,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-crown',
     location: 'Savina, Udaipur, Rajasthan',
     city: 'Udaipur',
-    heroImage: '/images/kushal-bagh-palace.jpg',
-    aboutImage: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80',
+    heroImage: '/images/kushal-bagh/kushal-hero.jpg',
+    aboutImage: '/images/kushal-bagh/kushal-about.jpg',
     badge: 'Heritage Palace',
     address: '02, Surya Nagar, The Kushal Bagh Palace, Savina, Udaipur, Rajasthan 313002',
     landmark: 'Located at Savina, near City Palace & Lake Pichola circuit — Udaipur, Rajasthan',
@@ -33,18 +33,18 @@ export const HOTELS_DATA: Hotel[] = [
     rooms: [
       {
         id: 'kushal-royal-suite',
-        name: 'Royal Heritage Suite',
-        countBadge: 'Executive Suites',
-        description: 'Palatial suite adorned with hand-carved Jodhpur stone, silken drapery, king-size canopy bed, private sitting area, and opulent marble bathroom.',
-        image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=700&q=80',
-        tags: ['AC', 'Free WiFi', 'Royal Canopy Bed', 'Courtyard View', 'Mini Bar']
+        name: 'Royal Pool Suite',
+        countBadge: 'Pool Villa Suites',
+        description: 'Palatial suite featuring direct pool access, private loungers, hand-carved stone decor, king-size canopy bed, and opulent marble bathroom.',
+        image: '/images/pool.png',
+        tags: ['AC', 'Private Pool Access', 'Royal Canopy Bed', 'Pool View', 'Mini Bar']
       },
       {
         id: 'kushal-deluxe-room',
         name: 'Palace Deluxe Room',
         countBadge: 'Luxury Deluxe',
         description: 'Spacious room featuring traditional Rajasthani decor, plush bedding, air conditioning, modern amenities, and serene garden views.',
-        image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80',
+        image: '/images/accomodation.png',
         tags: ['AC', 'Free WiFi', 'King Bed', 'Garden View', 'Flat Screen TV']
       }
     ],
@@ -55,10 +55,12 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-champagne-glasses', title: 'Event & Banquet Lawns', description: 'Grand manicured lawns suitable for luxury weddings and corporate galas.' }
     ],
     gallery: [
-      { id: 'g1', url: '/images/kushal-bagh-palace.jpg', alt: 'The Kushal Bagh Palace exterior view' },
-      { id: 'g2', url: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=600&q=80', alt: 'Palace arches and corridor' },
-      { id: 'g3', url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80', alt: 'Royal suite room bedroom' },
-      { id: 'g4', url: 'https://images.unsplash.com/photo-1517840901100-8179e982acb7?auto=format&fit=crop&w=600&q=80', alt: 'Palace swimming pool at sunset' }
+      { id: 'g1', url: '/images/kushal-bagh/kushal-g1.jpg', alt: 'Manicured Lawn & Palace Façade' },
+      { id: 'g2', url: '/images/kushal-bagh/kushal-g2.jpg', alt: 'The Kushal Bagh Palace Architecture' },
+      { id: 'g3', url: '/images/kushal-bagh/kushal-g3.jpg', alt: 'Royal Bedroom Suite Decoration' },
+      { id: 'g4', url: '/images/kushal-bagh/kushal-g4.jpg', alt: 'Deluxe Room Bed & Amenities' },
+      { id: 'g5', url: '/images/kushal-bagh/kushal-g5.jpg', alt: 'Palace Resort Showcase' },
+      { id: 'g6', url: '/images/kushal-bagh/kushal-g6.jpg', alt: 'Royal Poolside & Courtyard View' }
     ]
   },
   {
@@ -69,8 +71,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-mountain',
     location: 'Panther Point, Kumbhalgarh, Rajasthan',
     city: 'Kumbhalgarh',
-    heroImage: '/images/sun-hill-resort.jpg',
-    aboutImage: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80',
+    heroImage: '/images/kumbhalgarh/sunhill-hero.jpg',
+    aboutImage: '/images/kumbhalgarh/sunhill-about.jpg',
     badge: 'Luxury Resort',
     address: 'Sun Hill Resort, Panther Point, Kumbhalgarh, Rajasthan 313325',
     landmark: 'Located at Panther Point, Kumbhalgarh — Aravalli Hills, Rajasthan, India',
@@ -96,7 +98,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Super Deluxe Room',
         countBadge: '04 Super Deluxe Rooms',
         description: 'Luxury hilltop rooms featuring king bedding, private balcony overlooking Panther Point, air-conditioning, en-suite bathroom, and elegant furnishings.',
-        image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=700&q=80',
+        image: '/images/kumbhalgarh/sunhill-room-1.jpg',
         tags: ['AC', 'Free WiFi', 'Panther Point View', 'King Bed', 'Balcony']
       },
       {
@@ -104,7 +106,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Deluxe Room',
         countBadge: '02 Deluxe Rooms',
         description: 'Cozy and stylish mountain-facing rooms equipped with air-conditioning, soft bedding, modern bathroom, and peaceful hill vistas.',
-        image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80',
+        image: '/images/kumbhalgarh/sunhill-room-2.jpg',
         tags: ['AC', 'Free WiFi', 'Hill View', 'Double Bed', 'Intercom']
       }
     ],
@@ -115,10 +117,12 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-square-parking', title: 'Ample Free Parking', description: 'Secure and spacious parking area for personal vehicles and tour coaches.' }
     ],
     gallery: [
-      { id: 'sg1', url: '/images/sun-hill-resort.jpg', alt: 'Sun Hill Resort exterior and hill view' },
-      { id: 'sg2', url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80', alt: 'Resort pool overlooking Aravalli hills' },
-      { id: 'sg3', url: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80', alt: 'Super deluxe room room setup' },
-      { id: 'sg4', url: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80', alt: 'Resort garden area' }
+      { id: 'sg1', url: '/images/kumbhalgarh/sunhill-hero.jpg', alt: 'Sun Hill Resort exterior and hill view' },
+      { id: 'sg2', url: '/images/kumbhalgarh/sunhill-about.jpg', alt: 'Resort pool overlooking Aravalli hills' },
+      { id: 'sg3', url: '/images/kumbhalgarh/sunhill-g1.jpg', alt: 'Super deluxe room interior' },
+      { id: 'sg4', url: '/images/kumbhalgarh/sunhill-g2.jpg', alt: 'Resort garden & dining terrace' },
+      { id: 'sg5', url: '/images/kumbhalgarh/sunhill-g3.jpg', alt: 'Hilltop swimming pool sunset' },
+      { id: 'sg6', url: '/images/kumbhalgarh/sunhill-g4.jpg', alt: 'Panther Point mountain view' }
     ]
   },
   {
@@ -129,8 +133,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-fire',
     location: 'Pushkar, Rajasthan',
     city: 'Pushkar',
-    heroImage: 'https://images.unsplash.com/photo-1565073624497-698e309c2085?auto=format&fit=crop&w=800&q=80',
-    aboutImage: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=900&q=80',
+    heroImage: '/images/pushkar/pushkar-hero.png',
+    aboutImage: '/images/pushkar/pushkar-about.jpg',
     badge: 'Cultural Village',
     address: 'Pushkar Dhani, Near Sacred Lake & Fair Ground, Pushkar, Rajasthan 305022',
     landmark: 'Located near sacred Pushkar Lake & camel safari trail — Pushkar, Rajasthan',
@@ -156,7 +160,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Heritage Royal Cottage',
         countBadge: 'Mud Architecture Cottages',
         description: 'Beautifully decorated cottage featuring handcrafted bamboo furniture, ethnic wall paintings, air conditioning, modern bathroom, and private veranda.',
-        image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80',
+        image: '/images/pushkar/pushkar-room-1.jpg',
         tags: ['AC', 'Free WiFi', 'Private Veranda', 'Organic Decor', 'Queen Bed']
       },
       {
@@ -164,7 +168,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Dhani Deluxe Room',
         countBadge: 'Village Style Rooms',
         description: 'Cozy traditional room blending rustic charm with modern comfort, offering garden access and quiet surroundings.',
-        image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=700&q=80',
+        image: '/images/pushkar/pushkar-room-2.jpg',
         tags: ['AC', 'Free WiFi', 'Garden Access', 'Rustic Charm']
       }
     ],
@@ -175,10 +179,12 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-campground', title: 'Cultural Courtyard', description: 'Spacious central courtyard for relaxation, folk art workshops and tea time.' }
     ],
     gallery: [
-      { id: 'pg1', url: 'https://images.unsplash.com/photo-1565073624497-698e309c2085?auto=format&fit=crop&w=600&q=80', alt: 'Pushkar Dhani village resort exterior' },
-      { id: 'pg2', url: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80', alt: 'Bonfire night at Pushkar Dhani' },
-      { id: 'pg3', url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80', alt: 'Camel ride in Pushkar dunes' },
-      { id: 'pg4', url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80', alt: 'Traditional Rajasthani meal' }
+      { id: 'pg1', url: '/images/pushkar/pushkar-hero.png', alt: 'Pushkar Dhani village resort exterior' },
+      { id: 'pg2', url: '/images/pushkar/pushkar-about.jpg', alt: 'Bonfire night and open courtyard at Pushkar Dhani' },
+      { id: 'pg3', url: '/images/pushkar/pushkar-g1.jpg', alt: 'Traditional Rajasthani cottage & garden' },
+      { id: 'pg4', url: '/images/pushkar/pushkar-g2.jpg', alt: 'Cultural folk performance stage' },
+      { id: 'pg5', url: '/images/pushkar/pushkar-g3.jpg', alt: 'Authentic village dining setup' },
+      { id: 'pg6', url: '/images/pushkar/pushkar-g4.jpg', alt: 'Desert camel safari trail in Pushkar' }
     ]
   },
   {
@@ -189,8 +195,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-campground',
     location: 'Sam, Jaisalmer, Rajasthan',
     city: 'Jaisalmer',
-    heroImage: '/images/namo-desert-camp.jpg',
-    aboutImage: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80',
+    heroImage: '/images/jaisalmer/jaisalmer-hero.jpg',
+    aboutImage: '/images/jaisalmer/jaisalmer-about.jpg',
     badge: 'Desert Camp',
     address: 'Namo Desert Camp Talai, Main Sam Sand Dunes Road, Sam, Jaisalmer, Rajasthan 345001',
     landmark: 'Located at Sam Sand Dunes, Thar Desert — Jaisalmer, Rajasthan',
@@ -216,7 +222,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Luxury Swiss AC Tent',
         countBadge: 'Desert Luxury Tents',
         description: 'Spacious weather-proof canvas tent fitted with air conditioning, king bed, embroidered drapery, attached tiled bathroom with hot water, and private outdoor seating.',
-        image: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=700&q=80',
+        image: '/images/jaisalmer/jaisalmer-room-1.jpg',
         tags: ['AC', 'Attached Bath', 'Hot Water', 'Sand Dune View', 'King Bed']
       },
       {
@@ -224,7 +230,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Royal Heritage Desert Suite',
         countBadge: 'VIP Desert Suite',
         description: 'Ultra-luxurious spacious tented suite featuring a plush living area, royal furnishings, climate control, premium toiletries, and personalized butler service.',
-        image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80',
+        image: '/images/jaisalmer/jaisalmer-room-2.jpg',
         tags: ['AC', 'Living Area', 'Butler Service', 'Dune Facing', 'VIP Amenities']
       }
     ],
@@ -235,10 +241,12 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-utensils', title: 'Thar Buffet Dining', description: 'Sumptuous Rajasthani thali buffet with authentic local specialties.' }
     ],
     gallery: [
-      { id: 'dg1', url: '/images/namo-desert-camp.jpg', alt: 'Namo Desert Camp Talai Jaisalmer' },
-      { id: 'dg2', url: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=600&q=80', alt: 'Thar desert golden sand dunes' },
-      { id: 'dg3', url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80', alt: 'Camel ride sunset Jaisalmer' },
-      { id: 'dg4', url: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80', alt: 'Bonfire cultural show under stars' }
+      { id: 'dg1', url: '/images/jaisalmer/jaisalmer-g1.jpg', alt: 'Golden Sunset at Thar Desert Sand Dunes' },
+      { id: 'dg2', url: '/images/jaisalmer/jaisalmer-g2.jpg', alt: 'Starlit Bonfire & Rajasthani Folk Dance' },
+      { id: 'dg3', url: '/images/jaisalmer/jaisalmer-g3.jpg', alt: 'Sunset Camel Safari Across Golden Dunes' },
+      { id: 'dg4', url: '/images/jaisalmer/jaisalmer-g4.jpg', alt: 'Luxury Swiss Tent Interior Bed & Amenities' },
+      { id: 'dg5', url: '/images/jaisalmer/jaisalmer-g5.jpg', alt: 'Namo Desert Camp Evening Illumination' },
+      { id: 'dg6', url: '/images/jaisalmer/jaisalmer-g6.jpg', alt: 'Rajasthani Royal Welcome & Camp Courtyard' }
     ]
   },
   {
@@ -249,8 +257,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-paw',
     location: 'Jawai, Rajasthan',
     city: 'Jawai',
-    heroImage: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=800&q=80',
-    aboutImage: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80',
+    heroImage: '/images/jawai/jawai-hero.png',
+    aboutImage: '/images/jawai/jawai-about.jpg',
     badge: 'Adventure Camp',
     address: 'Namo Adventure Camp, Jawai Bandh Wilderness Area, Pali District, Jawai, Rajasthan 306126',
     landmark: 'Located in the granite hills & leopard territory near Jawai Bandh — Rajasthan',
@@ -276,7 +284,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Luxury Wilderness Tent',
         countBadge: 'Safari Tents',
         description: 'Eco-luxury tent with hard flooring, air conditioning, plush bedding, modern en-suite bathroom, and a spacious private wooden deck facing granite hills.',
-        image: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=700&q=80',
+        image: '/images/jawai/jawai-room-1.jpg',
         tags: ['AC', 'Private Deck', 'Hill View', 'En-suite Bathroom', 'Naturalist Guide']
       },
       {
@@ -284,7 +292,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Safari Suite Cottage',
         countBadge: 'Wilderness Suite',
         description: 'Stone-crafted suite cottage designed with rustic elegance, featuring panoramic glass windows, outdoor lounge, air-conditioning, and luxury amenities.',
-        image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=700&q=80',
+        image: '/images/jawai/jawai-room-2.jpg',
         tags: ['AC', 'Glass Windows', 'Mountain View', 'Lounge Deck', 'Free WiFi']
       }
     ],
@@ -295,10 +303,12 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-fire', title: 'Campfire Stories', description: 'Evening bonfire discussions with naturalists sharing stories of Jawai wildlife.' }
     ],
     gallery: [
-      { id: 'ag1', url: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=600&q=80', alt: 'Namo Adventure Camp Jawai landscape' },
-      { id: 'ag2', url: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80', alt: 'Leopard on Jawai granite hills' },
-      { id: 'ag3', url: 'https://images.unsplash.com/photo-1561362746-0b3b9b2a571c?auto=format&fit=crop&w=600&q=80', alt: 'Jawai hills and wilderness landscape' },
-      { id: 'ag4', url: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80', alt: 'Evening bonfire at Jawai camp' }
+      { id: 'ag1', url: '/images/jawai/jawai-g1.jpg', alt: 'Namo Adventure Camp Jawai Granite Hills View' },
+      { id: 'ag2', url: '/images/jawai/jawai-g2.jpg', alt: 'Wilderness Safari & Leopard Country' },
+      { id: 'ag3', url: '/images/jawai/jawai-g3.jpg', alt: 'Luxury Safari Tent Outdoor Deck' },
+      { id: 'ag4', url: '/images/jawai/jawai-g4.jpg', alt: 'Sunset Dining Under Starry Jawai Skies' },
+      { id: 'ag5', url: '/images/jawai/jawai-g5.jpg', alt: 'Rabari Tribal Cultural Experience' },
+      { id: 'ag6', url: '/images/jawai/jawai-g6.jpg', alt: '4x4 Open Jeep Leopard Safari Trail' }
     ]
   }
 ];
@@ -309,7 +319,7 @@ export const EXPERIENCES_DATA: Experience[] = [
     category: 'Accommodation',
     title: 'Luxury & Heritage Stays',
     description: 'Step into palatial suites adorned with hand-carved Jodhpur stone, silken drapes and antique furnishings. Our heritage rooms transport you to the golden age of Rajputana while enveloping you in every modern luxury.',
-    image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80',
+    image: '/images/accomodation.png',
     icon: 'fa-solid fa-hotel',
     reverse: false
   },
@@ -318,7 +328,7 @@ export const EXPERIENCES_DATA: Experience[] = [
     category: 'Leisure',
     title: 'Pool & Garden Retreat',
     description: 'Unwind beside shimmering pools framed by bougainvillea and Aravalli vistas. Our garden terraces and open courtyards are spaces designed for total serenity — the ideal setting for morning yoga or a sunset cocktail.',
-    image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80',
+    image: '/images/leisure.png',
     icon: 'fa-solid fa-water-ladder',
     reverse: true
   },
@@ -327,7 +337,7 @@ export const EXPERIENCES_DATA: Experience[] = [
     category: 'Adventure',
     title: 'Desert Safari & Camel Rides',
     description: 'Ride into the heart of the Thar Desert on camelback as the sun melts into the horizon. Watch the dunes transform from gold to amber to rose — an experience so breathtaking it feels like a scene from a painting.',
-    image: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80',
+    image: '/images/adventure.png',
     icon: 'fa-solid fa-horse',
     reverse: false
   },
@@ -345,7 +355,7 @@ export const EXPERIENCES_DATA: Experience[] = [
     category: 'Culture',
     title: 'Bonfire Nights & Rajasthani Culture',
     description: 'Gather under a canopy of stars around a crackling bonfire as folk musicians play the ravanhatta and kalbeliya dancers weave their magic. Taste traditional Rajasthani thali and hear ancient desert stories come alive.',
-    image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=900&q=80',
+    image: '/images/culture.png',
     icon: 'fa-solid fa-fire-flame-curved',
     reverse: false
   },
@@ -365,31 +375,31 @@ export const DESTINATIONS_DATA: Destination[] = [
     id: 'dest-1',
     name: 'Udaipur',
     description: 'The City of Lakes — where palaces shimmer on tranquil waters and every alley tells a royal tale.',
-    image: 'https://images.unsplash.com/photo-1568454537842-d933259bb258?auto=format&fit=crop&w=600&q=80'
+    image: '/images/kushal-bagh-palace.jpg'
   },
   {
     id: 'dest-2',
     name: 'Jaisalmer',
     description: 'The Golden City — where a living medieval fortress rises from a sea of sand at the edge of the Thar.',
-    image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=600&q=80'
+    image: '/images/namo-desert-camp.jpg'
   },
   {
     id: 'dest-3',
     name: 'Jawai',
     description: 'Dramatic granite hills and crocodile-filled lakes — home to wild leopards and an extraordinary wilderness.',
-    image: 'https://images.unsplash.com/photo-1561362746-0b3b9b2a571c?auto=format&fit=crop&w=600&q=80'
+    image: '/images/namo-adventure-camp.png'
   },
   {
     id: 'dest-4',
     name: 'Pushkar',
     description: "Sacred lake, ancient Brahma temple and the world's most famous camel fair — a spiritual and cultural treasure.",
-    image: 'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=600&q=80'
+    image: '/images/pushkar-dhani.png'
   },
   {
     id: 'dest-5',
     name: 'Kumbhalgarh',
     description: 'The Great Wall of India — a UNESCO fort with the second-longest wall in the world, rising from Aravalli mist.',
-    image: 'https://images.unsplash.com/photo-1612892483236-52d32a0e0ac1?auto=format&fit=crop&w=600&q=80'
+    image: '/images/sun-hill-resort.jpg'
   }
 ];
 

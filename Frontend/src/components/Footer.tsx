@@ -28,8 +28,8 @@ export const Footer: React.FC = () => {
         <div className="footer__main">
           {/* Brand */}
           <div className="footer__brand">
-            <Link to="/" aria-label="NAMO Hotel & Travel Home">
-              <img src="/images/logo.jpg" alt="NAMO Hotel &amp; Travel Logo" className="footer__logo-img" />
+            <Link to="/" aria-label="NAMO Hotel & Travel Home" style={{ textDecoration: 'none' }}>
+              <img src="/images/logo-transparent.png" alt="NAMO Hotel & Travel Logo" className="footer__logo-img" />
             </Link>
             <p style={{ marginTop: '1rem' }}>
               A distinguished multi-property hospitality group celebrating the royal heritage, culture and natural splendour of Rajasthan, India.

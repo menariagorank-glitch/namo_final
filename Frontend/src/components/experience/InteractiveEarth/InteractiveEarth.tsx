@@ -721,7 +721,7 @@ export const InteractiveEarth: FC = () => {
       
       engine.tick();
       
-      // Update popover position directly in DOM to avoid 60fps React state re-renders
+      // Update popover position and text directly in DOM for zero-latency pin hover
       if (popoverRef.current) {
         const targetId = hoveredHotelIdRef.current || activeHotelIdRef.current;
         const pos = engine.screenPositions[targetId];
@@ -729,6 +729,16 @@ export const InteractiveEarth: FC = () => {
           popoverRef.current.style.display = 'flex';
           popoverRef.current.style.left = `${pos.x}px`;
           popoverRef.current.style.top = `${pos.y}px`;
+
+          const prop = NAMO_PROPERTIES.find(p => p.id === targetId);
+          if (prop) {
+            const nameEl = popoverRef.current.querySelector('.earth-popover__name');
+            const locEl = popoverRef.current.querySelector('.earth-popover__location');
+            const iconEl = popoverRef.current.querySelector('.earth-popover__icon i');
+            if (nameEl && nameEl.textContent !== prop.name) nameEl.textContent = prop.name;
+            if (locEl && locEl.textContent !== `${prop.city}, ${prop.state}`) locEl.textContent = `${prop.city}, ${prop.state}`;
+            if (iconEl && iconEl.className !== prop.icon) iconEl.className = prop.icon;
+          }
         } else {
           popoverRef.current.style.display = 'none';
         }
@@ -774,8 +784,16 @@ export const InteractiveEarth: FC = () => {
       }
     };
 
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      engine.zoomBy(e.deltaY);
+    };
+
     canvas.addEventListener('pointermove', onPtrMove, { passive: true });
     canvas.addEventListener('click', onClick);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    wrapper.addEventListener('wheel', onWheel, { passive: false });
 
     // ResizeObserver
     const ro = new ResizeObserver((entries) => {
@@ -793,6 +811,8 @@ export const InteractiveEarth: FC = () => {
       ro.disconnect();
       canvas.removeEventListener('pointermove', onPtrMove);
       canvas.removeEventListener('click', onClick);
+      canvas.removeEventListener('wheel', onWheel);
+      wrapper.removeEventListener('wheel', onWheel);
       engine.detachControls(canvas);
       engine.dispose();
       engineRef.current = null;
@@ -842,7 +862,12 @@ export const InteractiveEarth: FC = () => {
       <div className="earth-section__layout">
 
         {/* 3D Destination Atlas Canvas Container */}
-        <div ref={wrapperRef} className="earth-canvas-wrapper">
+        <div
+          ref={wrapperRef}
+          className="earth-canvas-wrapper"
+          data-lenis-prevent="true"
+          data-lenis-prevent-wheel="true"
+        >
           <canvas
             ref={canvasRef}
             className="earth-canvas"

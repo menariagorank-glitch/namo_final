@@ -1,27 +1,24 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { AppleStoryExperience } from '../components/AppleStoryExperience';
+import { CinematicHero } from '../components/CinematicHero';
+import { PropertiesCarousel } from '../components/PropertiesCarousel';
+import { HotelGlobe } from '../components/HotelGlobe';
 import { ContactForm } from '../components/ContactForm';
 import { GalleryLightbox } from '../components/GalleryLightbox';
-import { InteractiveEarth } from '../components/experience/InteractiveEarth';
 import { HOTELS_DATA, EXPERIENCES_DATA, DESTINATIONS_DATA } from '../data/hotels';
-
-gsap.registerPlugin(ScrollTrigger);
 
 type LenisWindow = Window & { __lenis?: { scrollTo: (target: string | HTMLElement | number, options?: object) => void } };
 
 const GALLERY_IMAGES = [
-  { url: 'https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=800&q=80', alt: 'Heritage palace architecture' },
-  { url: 'https://images.unsplash.com/photo-1517840901100-8179e982acb7?auto=format&fit=crop&w=800&q=80', alt: 'Luxury pool at sunset' },
-  { url: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80', alt: 'Desert camp golden sands' },
-  { url: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80', alt: 'Palace corridor with arches' },
-  { url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80', alt: 'Camel safari in Thar Desert' },
-  { url: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80', alt: 'Leopard in Jawai hills' },
-  { url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80', alt: 'Rajasthani cuisine' },
-  { url: 'https://images.unsplash.com/photo-1568454537842-d933259bb258?auto=format&fit=crop&w=800&q=80', alt: 'Udaipur city palace lake view' },
+  { url: '/images/gallery/gallery-1.jpg', alt: 'The Kushal Bagh Palace — Udaipur' },
+  { url: '/images/gallery/gallery-2.jpg', alt: 'Namo Desert Camp — Jaisalmer Tents' },
+  { url: '/images/gallery/gallery-3.jpg', alt: 'Namo Adventure Camp — Jawai Wilderness' },
+  { url: '/images/gallery/gallery-4.jpg', alt: 'Pushkar Dhani — Village Resort' },
+  { url: '/images/gallery/gallery-5.jpg', alt: 'Sun Hill Resort — Kumbhalgarh View' },
+  { url: '/images/gallery/gallery-6.jpg', alt: 'Palace Courtyard & Pool — Udaipur' },
+  { url: '/images/gallery/gallery-7.jpg', alt: 'Starlit Bonfire & Dunes — Jaisalmer' },
+  { url: '/images/gallery/gallery-8.jpg', alt: 'Jawai Granite Hills & Safaris' },
 ];
 
 const scrollToId = (id: string) => {
@@ -32,17 +29,11 @@ const scrollToId = (id: string) => {
   else element.scrollIntoView({ behavior: 'smooth' });
 };
 
-const hotelImage = (hotel: typeof HOTELS_DATA[number]) => (
-  hotel.slug === 'pushkar-dhani' ? hotel.aboutImage : hotel.heroImage
-);
-
 export const HomePage: React.FC = () => {
-  const rootRef = useRef<HTMLElement>(null);
-  const [activeHotel, setActiveHotel] = useState(0);
-  const [activeExperience, setActiveExperience] = useState(0);
   const [lightbox, setLightbox] = useState({ isOpen: false, src: '', alt: '' });
+  const [activeExperience, setActiveExperience] = useState(0);
+  const revealRef = useRef<HTMLElement>(null);
 
-  const featuredHotel = HOTELS_DATA[activeHotel] || HOTELS_DATA[0];
   const featuredExperience = EXPERIENCES_DATA[activeExperience] || EXPERIENCES_DATA[0];
 
   const portfolioStats = useMemo(() => [
@@ -52,357 +43,230 @@ export const HomePage: React.FC = () => {
     { value: '5★', label: 'Premium Service' },
   ], []);
 
+  // Simple IntersectionObserver for fade-in reveals
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || !rootRef.current) return;
-
-    const ctx = gsap.context(() => {
-      const panels = gsap.utils.toArray<HTMLElement>('.immersive-panel');
-
-      panels.forEach((panel) => {
-        const stage = panel.querySelector<HTMLElement>('.immersive-panel__stage');
-        const copy = panel.querySelectorAll<HTMLElement>('.immersive-copy > *');
-        const media = panel.querySelectorAll<HTMLElement>('.depth-media, .holo-card, .floating-card, .destination-node');
-
-        if (stage) {
-          gsap.fromTo(stage,
-            { y: 40, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.8,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: panel,
-                start: 'top 80%',
-                toggleActions: 'play none none reverse',
-              },
-            },
-          );
-        }
-
-        if (copy.length) {
-          gsap.from(copy, {
-            y: 30,
-            opacity: 0,
-            stagger: 0.06,
-            duration: 0.7,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: panel,
-              start: 'top 75%',
-              toggleActions: 'play none none reverse',
-            },
-          });
-        }
-
-        if (media.length) {
-          gsap.from(media, {
-            y: 35,
-            opacity: 0,
-            stagger: 0.06,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: panel,
-              start: 'top 75%',
-              toggleActions: 'play none none reverse',
-            },
-          });
-        }
-      });
-
-
-      gsap.to('.hero-depth-bg', {
-        scale: 1.18,
-        yPercent: 18,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.immersive-hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
-      const tiltTargets = gsap.utils.toArray<HTMLElement>('.tilt-3d');
-      const cleanup: Array<() => void> = [];
-      tiltTargets.forEach((target) => {
-        let rect: DOMRect | null = null;
-        
-        const onEnter = () => {
-          rect = target.getBoundingClientRect();
-        };
-        
-        const onMove = (event: MouseEvent) => {
-          if (!rect) rect = target.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - 0.5;
-          const y = (event.clientY - rect.top) / rect.height - 0.5;
-          gsap.to(target, {
-            rotateY: x * 10,
-            rotateX: -y * 8,
-            z: 34,
-            duration: 0.45,
-            ease: 'power3.out',
-          });
-        };
-        const onLeave = () => {
-          rect = null;
-          gsap.to(target, { rotateX: 0, rotateY: 0, z: 0, duration: 0.55, ease: 'power3.out' });
-        };
-        target.addEventListener('mouseenter', onEnter);
-        target.addEventListener('mousemove', onMove);
-        target.addEventListener('mouseleave', onLeave);
-        cleanup.push(() => {
-          target.removeEventListener('mouseenter', onEnter);
-          target.removeEventListener('mousemove', onMove);
-          target.removeEventListener('mouseleave', onLeave);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
         });
-      });
-
-      return () => cleanup.forEach(fn => fn());
-    }, rootRef);
-
-    return () => ctx.revert();
+      },
+      { threshold: 0.12 }
+    );
+    const targets = document.querySelectorAll('.fade-reveal');
+    targets.forEach(t => observer.observe(t));
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <main ref={rootRef} className="immersive-site">
-      <AppleStoryExperience />
+    <main ref={revealRef} className="taj-site">
+      {/* ── HERO: Full-bleed image carousel ── */}
+      <CinematicHero />
 
-      <section className="immersive-panel immersive-hero" id="home" aria-label="NAMO Hotel & Travel">
-        <div className="hero-depth-bg" style={{ backgroundImage: `url(${hotelImage(featuredHotel)})` }} />
-        <div className="immersive-shade" />
-        <div className="immersive-panel__stage immersive-hero__stage">
-          <div className="immersive-copy immersive-hero__copy">
-            <p className="immersive-kicker">Est. in Rajasthan, India</p>
-            <h1>Royal Hospitality, Reimagined in 3D</h1>
-            <p>
-              Discover heritage palaces, luxury resorts, desert camps and adventure camps
-              curated under one trusted hospitality brand.
-            </p>
-            <div className="immersive-actions">
-              <button className="immersive-btn immersive-btn--gold" onClick={() => scrollToId('hotels')}>
-                Explore Properties
-              </button>
-              <button className="immersive-btn immersive-btn--ghost" onClick={() => scrollToId('contact')}>
-                Plan Your Stay
-              </button>
+      {/* ── PROPERTIES CAROUSEL ── */}
+      <PropertiesCarousel />
+
+      {/* ── INTERACTIVE GLOBE ── */}
+      <HotelGlobe />
+
+      {/* ── ABOUT ── */}
+      <section className="taj-section taj-about" id="about" aria-labelledby="about-heading">
+        <div className="container">
+          <div className="taj-split">
+            <div className="taj-split__copy fade-reveal">
+              <p className="taj-kicker">About NAMO</p>
+              <h2 id="about-heading">A Legacy of Royal Hospitality in Rajasthan</h2>
+              <div className="taj-rule" aria-hidden="true" />
+              <p>
+                NAMO Hotel & Travel is a distinguished multi-property hospitality group rooted in
+                the timeless grandeur of Rajasthan. From Udaipur palaces to Jaisalmer dunes and
+                Jawai wilderness, we curate stays that connect guests with the soul of India's royal heartland.
+              </p>
+              <div className="taj-stats fade-reveal fade-reveal--delay-1">
+                {portfolioStats.map(stat => (
+                  <div key={stat.label} className="taj-stat">
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-
-          <div className="hero-hologram tilt-3d" aria-label="Featured property">
-            <img src={hotelImage(featuredHotel)} alt={featuredHotel.name} />
-            <div className="hero-hologram__plate">
-              <span>{featuredHotel.propertyType}</span>
-              <strong>{featuredHotel.name}</strong>
-              <em>{featuredHotel.location}</em>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="immersive-panel immersive-about" id="about" aria-labelledby="about-heading">
-        <div className="immersive-panel__stage immersive-split">
-          <div className="immersive-copy">
-            <p className="immersive-kicker">About NAMO</p>
-            <h2 id="about-heading">A Legacy of Royal Hospitality in Rajasthan</h2>
-            <p>
-              NAMO Hotel & Travel is a distinguished multi-property hospitality group rooted in
-              the timeless grandeur of Rajasthan. From Udaipur palaces to Jaisalmer dunes and
-              Jawai wilderness, we curate stays that connect guests with the soul of India's royal heartland.
-            </p>
-            <div className="stat-ribbon">
-              {portfolioStats.map(stat => (
-                <span key={stat.label}>
-                  <strong>{stat.value}</strong>
-                  <em>{stat.label}</em>
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="depth-stack">
-            <figure className="depth-media depth-media--large tilt-3d">
-              <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80" alt="Palace corridor" />
+            <figure className="taj-split__media fade-reveal fade-reveal--delay-1">
+              <img
+                src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80"
+                alt="Palace corridor with royal arches"
+              />
             </figure>
-            <div className="floating-card floating-card--top tilt-3d">
-              <strong>Royal Stays</strong>
-              <span>Heritage, comfort and warm Rajasthani care.</span>
-            </div>
-            <div className="floating-card floating-card--bottom tilt-3d">
-              <strong>One Portfolio</strong>
-              <span>Palace, hills, dhani, desert and wildlife.</span>
-            </div>
           </div>
         </div>
       </section>
 
-      <section className="immersive-panel immersive-hotels" id="hotels" aria-labelledby="hotels-heading">
-        <div className="immersive-panel__stage">
-          <div className="immersive-copy immersive-center">
-            <p className="immersive-kicker">Our Properties</p>
-            <h2 id="hotels-heading">Five Extraordinary Destinations</h2>
-            <p>Choose a property and watch the portfolio deck respond in real time.</p>
+      {/* ── EXPERIENCES ── */}
+      <section className="taj-section taj-experiences" id="experiences" aria-labelledby="experiences-heading">
+        <div className="container">
+          <div className="taj-section-header fade-reveal">
+            <p className="taj-kicker">Experiences</p>
+            <h2 id="experiences-heading">Crafted to Be Remembered</h2>
+            <div className="taj-rule taj-rule--center" aria-hidden="true" />
           </div>
 
-          <div className="hotel-command-grid hotel-command-grid--spotlight">
-            <article className="hotel-spotlight tilt-3d">
-              <div className="hotel-spotlight__media">
-                <img src={hotelImage(featuredHotel)} alt={featuredHotel.name} />
-                <div className="hotel-spotlight__glow" />
-              </div>
-              <div className="hotel-spotlight__content">
-                <p>{featuredHotel.badge || featuredHotel.propertyType}</p>
-                <h3>{featuredHotel.name}</h3>
-                <span><i className="fa-solid fa-location-dot" /> {featuredHotel.location}</span>
-                <p>{featuredHotel.shortDescription}</p>
-                <Link to={`/hotels/${featuredHotel.slug}`} className="immersive-link">
-                  Explore Property <i className="fa-solid fa-arrow-right" />
-                </Link>
-              </div>
-            </article>
-
-            <div className="hotel-selector-rail" aria-label="Select property">
-              {HOTELS_DATA.map((hotel, index) => (
+          <div className="taj-exp-stage">
+            {/* Tab selectors */}
+            <div className="taj-exp-tabs fade-reveal">
+              {EXPERIENCES_DATA.map((exp, idx) => (
                 <button
-                  key={hotel.slug}
-                  className={`hotel-selector-card tilt-3d ${index === activeHotel ? 'hotel-selector-card--active' : ''}`}
-                  onClick={() => setActiveHotel(index)}
+                  key={exp.id}
+                  className={`taj-exp-tab${idx === activeExperience ? ' taj-exp-tab--active' : ''}`}
+                  onClick={() => setActiveExperience(idx)}
+                  aria-label={exp.title}
+                  id={`exp-tab-${idx}`}
                 >
-                  <img src={hotelImage(hotel)} alt="" aria-hidden="true" />
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <strong>{hotel.name}</strong>
-                  <em>{hotel.city}</em>
+                  <i className={exp.icon} />
+                  <span>{exp.category}</span>
                 </button>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section className="immersive-panel immersive-location" id="destinations" aria-labelledby="destinations-heading">
-        <div className="immersive-copy immersive-center immersive-location__intro">
-          <p className="immersive-kicker">Live Location Model</p>
-          <h2 id="destinations-heading">Rajasthan, Rendered as a Destination System</h2>
-          <p>Real district boundaries, hotel pins and a spatial way to understand the NAMO portfolio.</p>
-        </div>
-        <InteractiveEarth />
-      </section>
-
-      <section className="immersive-panel immersive-experiences" id="experiences" aria-labelledby="experiences-heading">
-        <div className="immersive-panel__stage immersive-split">
-          <div className="immersive-copy">
-            <p className="immersive-kicker">Experiences</p>
-            <h2 id="experiences-heading">{featuredExperience.title}</h2>
-            <p>{featuredExperience.description}</p>
-            <div className="experience-selector">
-              {EXPERIENCES_DATA.map((experience, index) => (
-                <button
-                  key={experience.id}
-                  className={index === activeExperience ? 'active' : ''}
-                  onClick={() => setActiveExperience(index)}
-                  aria-label={experience.title}
-                >
-                  <i className={experience.icon} />
-                </button>
-              ))}
+            <div className="taj-exp-content fade-reveal fade-reveal--delay-1">
+              <figure className="taj-exp-media">
+                <img
+                  key={featuredExperience.id}
+                  src={featuredExperience.image}
+                  alt={featuredExperience.title}
+                />
+              </figure>
+              <div className="taj-exp-copy">
+                <p className="taj-kicker">{featuredExperience.category}</p>
+                <h3>{featuredExperience.title}</h3>
+                <div className="taj-rule" aria-hidden="true" />
+                <p>{featuredExperience.description}</p>
+              </div>
             </div>
           </div>
-
-          <figure className="experience-cube tilt-3d">
-            <img src={featuredExperience.image} alt={featuredExperience.title} />
-            <figcaption>
-              <span>{featuredExperience.category}</span>
-              <strong>{featuredExperience.title}</strong>
-            </figcaption>
-          </figure>
         </div>
       </section>
 
-      <section className="immersive-panel immersive-destinations" aria-labelledby="journey-heading">
-        <div className="immersive-panel__stage">
-          <div className="immersive-copy immersive-center">
-            <p className="immersive-kicker">Destination Path</p>
-            <h2 id="journey-heading">Explore Royal Rajasthan</h2>
-            <p>From lake city romance to desert horizons, every NAMO stay becomes part of one journey.</p>
+      {/* ── DESTINATIONS ── */}
+      <section className="taj-section taj-destinations" aria-labelledby="destinations-heading">
+        <div className="container">
+          <div className="taj-section-header fade-reveal">
+            <p className="taj-kicker">Destination Path</p>
+            <h2 id="destinations-heading">Explore Royal Rajasthan</h2>
+            <div className="taj-rule taj-rule--center" aria-hidden="true" />
+            <p>From lake city romance to desert horizons — every NAMO stay becomes part of one journey.</p>
           </div>
-
-          <div className="destination-rail">
-            {DESTINATIONS_DATA.map((destination, index) => (
-              <article key={destination.id} className="destination-node tilt-3d">
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <img src={destination.image} alt={destination.name} />
-                <h3>{destination.name}</h3>
-                <p>{destination.description}</p>
+          <div className="taj-dest-grid fade-reveal">
+            {DESTINATIONS_DATA.map((destination) => (
+              <article key={destination.id} className="taj-dest-card">
+                <figure className="taj-dest-card__media">
+                  <img src={destination.image} alt={destination.name} loading="lazy" />
+                </figure>
+                <div className="taj-dest-card__body">
+                  <h3>{destination.name}</h3>
+                  <p>{destination.description}</p>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="immersive-panel immersive-gallery" id="gallery" aria-labelledby="gallery-heading">
-        <div className="immersive-panel__stage">
-          <div className="immersive-copy immersive-center">
-            <p className="immersive-kicker">Gallery</p>
+      {/* ── GALLERY ── */}
+      <section className="taj-section taj-gallery" id="gallery" aria-labelledby="gallery-heading">
+        <div className="container">
+          <div className="taj-section-header fade-reveal">
+            <p className="taj-kicker">Gallery</p>
             <h2 id="gallery-heading">Moments Captured</h2>
-            <p>A visual wall of palaces, pools, dunes, safaris and Rajasthani warmth.</p>
+            <div className="taj-rule taj-rule--center" aria-hidden="true" />
+            <p>Palaces, pools, dunes, safaris and the warmth of Rajasthani hospitality.</p>
           </div>
-          <div className="spatial-gallery">
+          <div className="taj-gallery-grid fade-reveal">
             {GALLERY_IMAGES.map((image, index) => (
               <button
                 key={image.url}
-                className="spatial-gallery__item tilt-3d"
-                style={{ '--i': index } as React.CSSProperties}
+                className="taj-gallery-item"
                 onClick={() => setLightbox({ isOpen: true, src: image.url, alt: image.alt })}
+                aria-label={`View: ${image.alt}`}
+                id={`gallery-item-${index}`}
               >
                 <img src={image.url} alt={image.alt} loading="lazy" />
+                <div className="taj-gallery-item__overlay" aria-hidden="true">
+                  <i className="fa-solid fa-magnifying-glass-plus" />
+                </div>
               </button>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="immersive-panel immersive-events" id="events" aria-labelledby="events-heading">
-        <div className="immersive-panel__stage immersive-split">
-          <div className="immersive-copy">
-            <p className="immersive-kicker">Events & Conferences</p>
-            <h2 id="events-heading">Celebrate Life's Greatest Moments With Royal Grandeur</h2>
-            <p>
-              Our properties offer unforgettable backdrops for destination weddings, corporate
-              meetings, family functions, conferences and private celebrations.
-            </p>
-            <button className="immersive-btn immersive-btn--gold" onClick={() => scrollToId('contact')}>
-              Enquire Now
-            </button>
-          </div>
-          <div className="event-orb tilt-3d">
-            {['Destination Weddings', 'Corporate Meetings', 'Family Functions', 'Private Celebrations'].map(label => (
-              <span key={label}>{label}</span>
-            ))}
+      {/* ── EVENTS ── */}
+      <section className="taj-section taj-events" id="events" aria-labelledby="events-heading">
+        <div className="container">
+          <div className="taj-split">
+            <div className="taj-split__copy fade-reveal">
+              <p className="taj-kicker">Events & Conferences</p>
+              <h2 id="events-heading">Celebrate Life's Greatest Moments With Royal Grandeur</h2>
+              <div className="taj-rule" aria-hidden="true" />
+              <p>
+                Our properties offer unforgettable backdrops for destination weddings, corporate
+                meetings, family functions, conferences and private celebrations.
+              </p>
+              <div className="taj-event-tags fade-reveal fade-reveal--delay-1">
+                {['Destination Weddings', 'Corporate Meetings', 'Family Functions', 'Private Celebrations'].map(label => (
+                  <span key={label} className="taj-tag">{label}</span>
+                ))}
+              </div>
+              <button
+                className="taj-btn taj-btn--gold"
+                onClick={() => scrollToId('contact')}
+                style={{ marginTop: '2rem' }}
+              >
+                Enquire Now
+              </button>
+            </div>
+            <figure className="taj-split__media fade-reveal fade-reveal--delay-1">
+              <img
+                src="/images/wedding.png"
+                alt="Royal wedding celebration"
+              />
+            </figure>
           </div>
         </div>
       </section>
 
-      <section className="immersive-panel immersive-contact" id="contact" aria-labelledby="contact-heading">
-        <div className="immersive-panel__stage immersive-split">
-          <div className="immersive-copy">
-            <p className="immersive-kicker">Get In Touch</p>
-            <h2 id="contact-heading">Your Rajasthan Story Begins Here</h2>
-            <p>
-              Reach our reservations team for stays, events, destination weddings and custom
-              Rajasthan travel experiences.
-            </p>
-            <div className="contact-pods">
-              <a href="tel:+918690278979"><i className="fa-solid fa-phone" /> +91 86902 78979</a>
-              <a href="mailto:namohotelandtravel@gmail.com"><i className="fa-solid fa-envelope" /> namohotelandtravel@gmail.com</a>
-              <span><i className="fa-solid fa-location-dot" /> 02, Surya Nagar, Savina, Udaipur, Rajasthan</span>
+      {/* ── CONTACT ── */}
+      <section className="taj-section taj-contact" id="contact" aria-labelledby="contact-heading">
+        <div className="container">
+          <div className="taj-split">
+            <div className="taj-split__copy fade-reveal">
+              <p className="taj-kicker">Get In Touch</p>
+              <h2 id="contact-heading">Your Rajasthan Story Begins Here</h2>
+              <div className="taj-rule" aria-hidden="true" />
+              <p>
+                Reach our reservations team for stays, events, destination weddings
+                and custom Rajasthan travel experiences.
+              </p>
+              <div className="taj-contact-pods fade-reveal fade-reveal--delay-1">
+                <a href="tel:+918690278979" className="taj-contact-pod">
+                  <i className="fa-solid fa-phone" />
+                  <span>+91 86902 78979</span>
+                </a>
+                <a href="mailto:namohotelandtravel@gmail.com" className="taj-contact-pod">
+                  <i className="fa-solid fa-envelope" />
+                  <span>namohotelandtravel@gmail.com</span>
+                </a>
+                <div className="taj-contact-pod">
+                  <i className="fa-solid fa-location-dot" />
+                  <span>02, Surya Nagar, Savina, Udaipur, Rajasthan</span>
+                </div>
+              </div>
+            </div>
+            <div className="taj-contact-form fade-reveal fade-reveal--delay-1">
+              <ContactForm />
             </div>
           </div>
-          <div className="immersive-form">
-            <ContactForm />
-          </div>
-
         </div>
       </section>
 

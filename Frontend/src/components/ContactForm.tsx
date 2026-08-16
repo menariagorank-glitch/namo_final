@@ -20,6 +20,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const [invalidFields, setInvalidFields] = useState<Record<string, boolean>>({});
 
   const handleChange = (
@@ -36,6 +37,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     e.preventDefault();
     setStatus('loading');
     setErrorMessage('');
+    setSuccessMessage('');
 
     // Validation check
     const newInvalid: Record<string, boolean> = {};
@@ -71,6 +73,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
       if (res.ok && responseData.success !== false) {
         setStatus('success');
+        setSuccessMessage(responseData.message || 'Feature coming soon! Till then, please contact us directly at +91 86902 78979.');
         setFormData({
           name: '',
           phone: '',
@@ -80,7 +83,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         });
         setTimeout(() => {
           setStatus('idle');
-        }, 5000);
+        }, 8000);
       } else {
 
         setErrorMessage(responseData.message || 'Unable to submit enquiry. Please try again.');
@@ -99,6 +102,34 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       onSubmit={handleSubmit}
       noValidate
     >
+      {/* Default Banner (Always Visible Above Form) */}
+      <div
+        style={{
+          background: '#e8f4f8',
+          color: '#0c5460',
+          border: '1px solid #bee5eb',
+          padding: '12px 16px',
+          borderRadius: '8px',
+          marginBottom: '1.25rem',
+          fontSize: '0.925rem',
+          lineHeight: '1.45',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px',
+        }}
+      >
+        <i className="fa-solid fa-circle-info" style={{ fontSize: '1.25rem', color: '#0c5460', flexShrink: 0 }}></i>
+        <span>
+          <strong>Online enquiry feature coming soon!</strong> Till then, please contact us directly at{' '}
+          <a
+            href="tel:+918690278979"
+            style={{ color: '#0c5460', fontWeight: 'bold', textDecoration: 'underline' }}
+          >
+            +91 86902 78979
+          </a>.
+        </span>
+      </div>
+
       {status === 'error' && (
         <div
           style={{
@@ -123,17 +154,18 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           style={{
             background: '#d4edda',
             color: '#155724',
-            padding: '10px 14px',
+            padding: '12px 16px',
             borderRadius: '6px',
             marginBottom: '1rem',
-            fontSize: '0.875rem',
+            fontSize: '0.9rem',
+            lineHeight: '1.4',
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
+            gap: '10px',
           }}
         >
-          <i className="fa-solid fa-circle-check"></i>
-          <span>Thank you! Your enquiry has been sent successfully. Our team will contact you shortly.</span>
+          <i className="fa-solid fa-circle-check" style={{ fontSize: '1.2rem', color: '#155724' }}></i>
+          <span>{successMessage || 'Feature coming soon! Till then, please contact us directly at +91 86902 78979.'}</span>
         </div>
       )}
 

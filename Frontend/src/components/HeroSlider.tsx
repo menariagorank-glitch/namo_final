@@ -26,20 +26,17 @@ const SLIDES: Slide[] = [
 
 export const HeroSlider: React.FC = () => {
   const [current, setCurrent] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    if (!isPaused) {
-      timerRef.current = setInterval(() => {
-        setCurrent((prev) => (prev + 1) % SLIDES.length);
-      }, 5500);
-    }
+    timerRef.current = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % SLIDES.length);
+    }, 2000);
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPaused]);
+  }, []);
 
   const goTo = (index: number) => {
     setCurrent(index);
@@ -57,8 +54,6 @@ export const HeroSlider: React.FC = () => {
       <div
         className="hero__slider"
         id="hero-slider"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
       >
         {SLIDES.map((slide, idx) => (
           <div key={slide.id} className={`hero__slide ${idx === current ? 'active' : ''}`}>

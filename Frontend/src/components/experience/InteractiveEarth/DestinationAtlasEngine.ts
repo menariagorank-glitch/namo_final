@@ -420,6 +420,14 @@ export class DestinationAtlasEngine {
     this.targetCameraZ = startZ + (endZ - startZ) * progress;
   }
 
+  public zoomBy(delta: number) {
+    this.targetCameraZ = THREE.MathUtils.clamp(
+      this.targetCameraZ + delta * 0.002,
+      2.0,
+      4.8,
+    );
+  }
+
   public tick(): void {
     if (this.disposed) return;
 
@@ -477,7 +485,7 @@ export class DestinationAtlasEngine {
       if (pos && pos.visible) {
         const dx = x - pos.x;
         const dy = y - pos.y;
-        if (dx * dx + dy * dy < 42 * 42) return p.id;
+        if (dx * dx + dy * dy < 55 * 55) return p.id;
       }
     }
     return null;

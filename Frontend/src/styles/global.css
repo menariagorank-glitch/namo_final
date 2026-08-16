@@ -20,7 +20,7 @@
   --color-border: #E0D5CC;
 
   /* Typography */
-  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Inter', -apple-system, sans-serif;
   /* Aliases for legacy template references */
   --ff-heading: var(--font-heading);
@@ -158,19 +158,19 @@ select {
    TYPOGRAPHY SYSTEM
    ============================================================ */
 
-/* Display Headings */
+/* Display Headings — Cormorant Garamond (Taj-style) */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: var(--fw-bold);
-  line-height: 1.2;
+  font-weight: 500;
+  line-height: 1.15;
   color: var(--color-text);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
 }
 
-h1 { font-size: clamp(var(--fs-3xl), 5vw, var(--fs-6xl)); }
-h2 { font-size: clamp(var(--fs-2xl), 3.5vw, var(--fs-4xl)); }
-h3 { font-size: clamp(var(--fs-xl), 2.5vw, var(--fs-3xl)); }
-h4 { font-size: clamp(var(--fs-lg), 2vw, var(--fs-2xl)); }
+h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 400; }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; }
+h3 { font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight: 500; }
+h4 { font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 500; }
 h5 { font-size: var(--fs-xl); }
 h6 { font-size: var(--fs-lg); }
 

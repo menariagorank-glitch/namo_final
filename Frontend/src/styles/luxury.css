@@ -111,28 +111,61 @@
 }
 
 /* Refined dropdown */
+/* Refined Taj Hotels Luxury Light-Gold Dropdown */
 .nav__dropdown {
-  min-width: 260px;
-  border-radius: var(--radius-xl);
-  border-top: 3px solid var(--color-gold);
-  box-shadow: var(--cinematic-shadow);
-  padding: var(--space-4);
-  background: var(--color-white);
+  min-width: 330px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-top: 2px solid var(--color-gold);
+  box-shadow: 
+    0 16px 40px rgba(20, 16, 28, 0.16),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 0;
+  background: #ffffff !important;
+  overflow: hidden;
+}
+
+.nav__dropdown-header {
+  padding: 10px 16px 8px;
+  background: #faf6f0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.dropdown-kicker {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #c9a227;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .nav__dropdown-inner {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: 2px;
+  padding: 6px;
+  background: #ffffff;
 }
 
 .nav__dropdown-link {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-lg);
-  transition: all var(--transition-base);
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.nav__dropdown-link:hover {
+  background: #fcf7ee !important;
+  border-left-color: #d4af37;
+  transform: translateX(3px);
 }
 
 .nav__dropdown-link .dropdown-icon {
@@ -141,37 +174,89 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: var(--radius-md);
-  background: rgba(201, 162, 39, 0.1);
-  color: var(--color-gold);
-  font-size: 0.85rem;
+  border-radius: 50%;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  color: #c9a227;
+  font-size: 0.8rem;
   flex-shrink: 0;
-  transition: all var(--transition-base);
+  transition: all 0.2s ease;
 }
 
 .nav__dropdown-link:hover .dropdown-icon {
-  background: var(--color-gold);
-  color: #fff;
+  background: #d4af37;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35);
+}
+
+.nav__dropdown-link .dropdown-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
 }
 
 .nav__dropdown-link .dropdown-name {
   display: block;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
   font-weight: 600;
-  font-size: var(--fs-sm);
-  color: var(--color-text);
-  transition: color var(--transition-fast);
+  color: #1a1622 !important;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
 }
 
 .nav__dropdown-link:hover .dropdown-name {
-  color: var(--color-primary);
+  color: #c9a227 !important;
 }
 
 .nav__dropdown-link .dropdown-location {
   display: block;
-  font-size: var(--fs-xs);
-  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  color: #8c7329 !important;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   margin-top: 1px;
-  font-weight: 400;
+}
+
+.nav__dropdown-link .dropdown-badge {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #6b5c33;
+  background: #f7f2e9;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 3px;
+  padding: 2px 6px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.nav__dropdown-footer {
+  padding: 8px 16px;
+  background: #faf6f0;
+  border-top: 1px solid rgba(212, 175, 55, 0.18);
+  text-align: center;
+}
+
+.dropdown-footer-link {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #c9a227;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.dropdown-footer-link:hover {
+  color: #1a1622;
+  transform: translateX(2px);
 }
 
 /* "Book Now" nav button */

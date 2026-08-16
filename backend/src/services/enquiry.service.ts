@@ -61,7 +61,7 @@ export class EnquiryService {
       logger.info('⚠️ Duplicate rapid enquiry submission blocked by in-memory rate limiter.');
       return {
         success: true,
-        message: 'Your enquiry has already been received. Our team will contact you shortly.',
+        message: 'Feature coming soon! Till then, please contact us directly at +91 86902 78979.',
       };
     }
 
@@ -69,7 +69,7 @@ export class EnquiryService {
 
     // 3. Construct curated WhatsApp message
     const formattedMessage = WhatsAppMessageFormatter.format(sanitizedInput);
-    const destinationNumber = (process.env.WHATSAPP_DESTINATION_NUMBER || '917852846216').replace(/\D/g, '');
+    const destinationNumber = (process.env.WHATSAPP_DESTINATION_NUMBER || '918690278979').replace(/\D/g, '');
 
     // 4. Deliver message to fixed configured WhatsApp destination
     const deliveryResult = await WhatsAppService.sendNotification(formattedMessage);
@@ -86,7 +86,7 @@ export class EnquiryService {
 
     return {
       success: true,
-      message: 'Your enquiry has been sent successfully. Our team will contact you shortly.',
+      message: 'Feature coming soon! Till then, please contact us directly at +91 86902 78979.',
       whatsappStatus: deliveryResult.status,
       messageId: deliveryResult.messageId,
     };

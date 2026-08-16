@@ -5,6 +5,7 @@ import './styles/components.css';
 import './styles/pages.css';
 import './styles/luxury.css';
 import './styles/cinematic.css';
+import './styles/taj.css';
 
 import { Navbar }             from './components/Navbar';
 import { Footer }             from './components/Footer';

@@ -9,6 +9,8 @@ export const Navbar: React.FC = () => {
   const navigate = useNavigate();
 
   const isHomePage = location.pathname === '/';
+  const hasHeroBanner = isHomePage || location.pathname.startsWith('/hotels/');
+  const isTransparentNav = !isScrolled && hasHeroBanner;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,7 +70,7 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <nav
-        className={`nav ${isScrolled || !isHomePage ? 'nav--scrolled' : 'nav--transparent'}`}
+        className={`nav ${isTransparentNav ? 'nav--transparent' : 'nav--scrolled'}`}
         id="main-nav"
         role="navigation"
         aria-label="Main Navigation"
@@ -83,7 +85,7 @@ export const Navbar: React.FC = () => {
               onClick={closeMobileMenu}
             >
               <img
-                src="/images/logo.jpg"
+                src="/images/logo-transparent.png"
                 alt="NAMO Hotel & Travel Logo"
                 className="nav__logo-img"
               />
@@ -118,9 +120,14 @@ export const Navbar: React.FC = () => {
                   onClick={(e) => handleNavClick(e, 'hotels')}
                   aria-haspopup="true"
                 >
-                  Hotels
+                  Hotels <i className="fa-solid fa-chevron-down nav__dropdown-arrow" />
                 </a>
                 <div className="nav__dropdown" role="menu">
+                  <div className="nav__dropdown-header">
+                    <span className="dropdown-kicker">
+                      <i className="fa-solid fa-crown" /> ROYAL RAJASTHAN DESTINATIONS
+                    </span>
+                  </div>
                   <div className="nav__dropdown-inner">
                     {HOTELS_DATA.map((hotel) => (
                       <Link
@@ -133,14 +140,25 @@ export const Navbar: React.FC = () => {
                         <span className="dropdown-icon">
                           <i className={hotel.propertyTypeIcon} />
                         </span>
-                        <span>
+                        <span className="dropdown-meta">
                           <span className="dropdown-name">{hotel.name}</span>
                           <span className="dropdown-location">
-                            <i className="fa-solid fa-location-dot" /> {hotel.city}
+                            <i className="fa-solid fa-location-dot" /> {hotel.city}, RAJASTHAN
                           </span>
                         </span>
+                        <span className="dropdown-badge">{hotel.badge}</span>
                       </Link>
                     ))}
+                  </div>
+                  <div className="nav__dropdown-footer">
+                    <a
+                      href="#hotels"
+                      className="dropdown-footer-link"
+                      onClick={(e) => handleNavClick(e, 'hotels')}
+                    >
+                      <span>Explore Destination Atlas</span>
+                      <i className="fa-solid fa-arrow-right" />
+                    </a>
                   </div>
                 </div>
               </li>
@@ -216,8 +234,8 @@ export const Navbar: React.FC = () => {
         {/* Drawer Header */}
         <div className="nav__mobile-header">
           <img
-            src="/images/logo.jpg"
-            alt="NAMO Hotel & Travel"
+            src="/images/logo-transparent.png"
+            alt="NAMO Hotel & Travel Logo"
             className="nav__mobile-logo"
           />
           <button

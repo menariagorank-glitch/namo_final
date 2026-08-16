@@ -1,32 +1,45 @@
 import React, { useEffect } from 'react';
 
-export const useScrollReveal = () => {
+export const useScrollReveal = (dependencies: React.DependencyList = []) => {
   useEffect(() => {
-    const revealEls = document.querySelectorAll('.reveal');
+    // Wait a brief moment for the DOM to update
+    const timer = setTimeout(() => {
+      // Legacy reveal elements
+      const revealEls = document.querySelectorAll('.reveal');
+      // New Taj-inspired fade-reveal elements
+      const fadeRevealEls = document.querySelectorAll('.fade-reveal');
 
-    if (revealEls.length === 0) return;
+      if (revealEls.length === 0 && fadeRevealEls.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -50px 0px',
-      }
-    );
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (entry.target.classList.contains('fade-reveal')) {
+                entry.target.classList.add('is-visible');
+              } else {
+                entry.target.classList.add('revealed');
+              }
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -50px 0px',
+        }
+      );
 
-    revealEls.forEach((el) => observer.observe(el));
+      revealEls.forEach((el) => observer.observe(el));
+      fadeRevealEls.forEach((el) => observer.observe(el));
 
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
+      return () => {
+        observer.disconnect();
+      };
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, dependencies);
 };
 
 interface ScrollRevealWrapperProps {
