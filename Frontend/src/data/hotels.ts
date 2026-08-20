@@ -260,8 +260,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-paw',
     location: 'Jawai, Rajasthan',
     city: 'Jawai',
-    heroImage: '/images/jawai/jawai-hero.png',
-    aboutImage: '/images/jawai/jawai-about.jpg',
+    heroImage: '/images/jawai-gallery/jawai reimagine.png',
+    aboutImage: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_06_28 PM.png',
     badge: 'Adventure Camp',
     address: 'Namo Adventure Camp, Jawai Bandh Wilderness Area, Pali District, Jawai, Rajasthan 306126',
     landmark: 'Located in the granite hills & leopard territory near Jawai Bandh — Rajasthan',
@@ -287,7 +287,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Luxury Wilderness Tent',
         countBadge: 'Safari Tents',
         description: 'Eco-luxury tent with hard flooring, air conditioning, plush bedding, modern en-suite bathroom, and a spacious private wooden deck facing granite hills.',
-        image: '/images/jawai/jawai-room-1.jpg',
+        image: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_06_48 PM.png',
         tags: ['AC', 'Private Deck', 'Hill View', 'En-suite Bathroom', 'Naturalist Guide']
       },
       {
@@ -295,7 +295,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Safari Suite Cottage',
         countBadge: 'Wilderness Suite',
         description: 'Stone-crafted suite cottage designed with rustic elegance, featuring panoramic glass windows, outdoor lounge, air-conditioning, and luxury amenities.',
-        image: '/images/jawai/jawai-room-2.jpg',
+        image: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_08_00 PM.png',
         tags: ['AC', 'Glass Windows', 'Mountain View', 'Lounge Deck', 'Free WiFi']
       }
     ],
@@ -306,12 +306,10 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-fire', title: 'Campfire Stories', description: 'Evening bonfire discussions with naturalists sharing stories of Jawai wildlife.' }
     ],
     gallery: [
-      { id: 'ag1', url: '/images/jawai/jawai-g1.jpg', alt: 'Namo Adventure Camp Jawai Granite Hills View' },
-      { id: 'ag2', url: '/images/jawai/jawai-g2.jpg', alt: 'Wilderness Safari & Leopard Country' },
-      { id: 'ag3', url: '/images/jawai/jawai-g3.jpg', alt: 'Luxury Safari Tent Outdoor Deck' },
-      { id: 'ag4', url: '/images/jawai/jawai-g4.jpg', alt: 'Sunset Dining Under Starry Jawai Skies' },
-      { id: 'ag5', url: '/images/jawai/jawai-g5.jpg', alt: 'Rabari Tribal Cultural Experience' },
-      { id: 'ag6', url: '/images/jawai/jawai-g6.jpg', alt: '4x4 Open Jeep Leopard Safari Trail' }
+      { id: 'ag1', url: '/images/jawai-gallery/jawai reimagine.png', alt: 'Namo Adventure Camp Jawai Main Exterior & Wilderness Setup' },
+      { id: 'ag2', url: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_06_28 PM.png', alt: 'Wilderness Leopard Safari & Granite Hills' },
+      { id: 'ag3', url: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_06_48 PM.png', alt: 'Luxury Safari Tent Suite Interior Bed & Decor' },
+      { id: 'ag4', url: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_08_00 PM.png', alt: 'Bush Dining & Starlit Campfire Pavilion' }
     ]
   }
 ];

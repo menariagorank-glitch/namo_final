@@ -85,7 +85,7 @@ const HOTEL_PINS: HotelPin[] = [
     lng: 72.5000,
     slug: 'namo-adventure-camp',
     stemH: 1.055,
-    image: '/images/namo-adventure-camp.png',
+    image: '/images/jawai-gallery/jawai reimagine.png',
     desc: 'Wild leopard wilderness & granite hill terrain in Jawai.',
   },
 ];
