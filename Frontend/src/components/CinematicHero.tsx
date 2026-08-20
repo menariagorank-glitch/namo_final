@@ -10,7 +10,7 @@ const SLIDES = [
   },
   {
     id: 1,
-    image: '/images/namo-desert-camp.jpg',
+    image: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 06_51_57 PM.png',
     alt: 'Namo Desert Camp Talai — Sam Sand Dunes, Jaisalmer',
     location: 'Namo Desert Camp Talai',
     sub: 'Jaisalmer, Rajasthan',

@@ -73,7 +73,7 @@ const HOTEL_PINS: HotelPin[] = [
     lng: 70.2000,
     slug: 'namo-desert-camp',
     stemH: 1.085,
-    image: '/images/namo-desert-camp.jpg',
+    image: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 06_51_57 PM.png',
     desc: 'Luxury glamping at Sam Sand Dunes with folk music & safari.',
   },
   {

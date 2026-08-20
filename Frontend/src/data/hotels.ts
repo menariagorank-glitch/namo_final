@@ -196,8 +196,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-campground',
     location: 'Sam, Jaisalmer, Rajasthan',
     city: 'Jaisalmer',
-    heroImage: '/images/jaisalmer/jaisalmer-hero.jpg',
-    aboutImage: '/images/jaisalmer/jaisalmer-about.jpg',
+    heroImage: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 06_51_57 PM.png',
+    aboutImage: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 08_59_58 PM.png',
     badge: 'Desert Camp',
     address: 'Namo Desert Camp Talai, Main Sam Sand Dunes Road, Sam, Jaisalmer, Rajasthan 345001',
     landmark: 'Located at Sam Sand Dunes, Thar Desert — Jaisalmer, Rajasthan',
@@ -223,7 +223,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Luxury Swiss AC Tent',
         countBadge: 'Desert Luxury Tents',
         description: 'Spacious weather-proof canvas tent fitted with air conditioning, king bed, embroidered drapery, attached tiled bathroom with hot water, and private outdoor seating.',
-        image: '/images/jaisalmer/jaisalmer-room-1.jpg',
+        image: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 09_01_33 PM.png',
         tags: ['AC', 'Attached Bath', 'Hot Water', 'Sand Dune View', 'King Bed']
       },
       {
@@ -231,7 +231,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Royal Heritage Desert Suite',
         countBadge: 'VIP Desert Suite',
         description: 'Ultra-luxurious spacious tented suite featuring a plush living area, royal furnishings, climate control, premium toiletries, and personalized butler service.',
-        image: '/images/jaisalmer/jaisalmer-room-2.jpg',
+        image: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 09_04_18 PM.png',
         tags: ['AC', 'Living Area', 'Butler Service', 'Dune Facing', 'VIP Amenities']
       }
     ],
@@ -242,12 +242,14 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-utensils', title: 'Thar Buffet Dining', description: 'Sumptuous Rajasthani thali buffet with authentic local specialties.' }
     ],
     gallery: [
-      { id: 'dg1', url: '/images/jaisalmer/jaisalmer-g1.jpg', alt: 'Golden Sunset at Thar Desert Sand Dunes' },
-      { id: 'dg2', url: '/images/jaisalmer/jaisalmer-g2.jpg', alt: 'Starlit Bonfire & Rajasthani Folk Dance' },
-      { id: 'dg3', url: '/images/jaisalmer/jaisalmer-g3.jpg', alt: 'Sunset Camel Safari Across Golden Dunes' },
-      { id: 'dg4', url: '/images/jaisalmer/jaisalmer-g4.jpg', alt: 'Luxury Swiss Tent Interior Bed & Amenities' },
-      { id: 'dg5', url: '/images/jaisalmer/jaisalmer-g5.jpg', alt: 'Namo Desert Camp Evening Illumination' },
-      { id: 'dg6', url: '/images/jaisalmer/jaisalmer-g6.jpg', alt: 'Rajasthani Royal Welcome & Camp Courtyard' }
+      { id: 'dg1', url: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 06_51_57 PM.png', alt: 'Desert Camp Luxury Glamping Tents & Dunes' },
+      { id: 'dg2', url: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 08_59_58 PM.png', alt: 'Sam Sand Dunes Sunset & Camel Safari' },
+      { id: 'dg3', url: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 09_00_57 PM.png', alt: 'Traditional Rajasthani Folk Music & Kalbeliya Dance' },
+      { id: 'dg4', url: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 09_01_33 PM.png', alt: 'Royal Swiss Tent Interior & Canopy Bed' },
+      { id: 'dg5', url: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 09_02_15 PM.png', alt: 'Starlit Dune Candlelight Dining Pavilion' },
+      { id: 'dg6', url: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 09_03_20 PM.png', alt: 'Quad Biking & Desert Dune Safari Adventure' },
+      { id: 'dg7', url: '/images/jaisalmer-gallery/ChatGPT Image Aug 20, 2026, 09_04_18 PM.png', alt: 'Traditional Welcome & Royal Camp Setup' },
+      { id: 'dg8', url: '/images/jaisalmer-gallery/bornfire.png', alt: 'Night Campfire & Cultural Folk Performance around Bonfire' }
     ]
   },
   {
