@@ -134,8 +134,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-fire',
     location: 'Pushkar, Rajasthan',
     city: 'Pushkar',
-    heroImage: '/images/pushkar/pushkar-hero.png',
-    aboutImage: '/images/pushkar/pushkar-about.jpg',
+    heroImage: '/images/pushkar-gallery/pushkar reimagine.png',
+    aboutImage: '/images/pushkar-gallery/ChatGPT Image Aug 20, 2026, 09_10_12 PM.png',
     badge: 'Cultural Village',
     address: 'Pushkar Dhani, Near Sacred Lake & Fair Ground, Pushkar, Rajasthan 305022',
     landmark: 'Located near sacred Pushkar Lake & camel safari trail — Pushkar, Rajasthan',
@@ -161,7 +161,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Heritage Royal Cottage',
         countBadge: 'Mud Architecture Cottages',
         description: 'Beautifully decorated cottage featuring handcrafted bamboo furniture, ethnic wall paintings, air conditioning, modern bathroom, and private veranda.',
-        image: '/images/pushkar/pushkar-room-1.jpg',
+        image: '/images/pushkar-gallery/ChatGPT Image Aug 20, 2026, 09_11_19 PM.png',
         tags: ['AC', 'Free WiFi', 'Private Veranda', 'Organic Decor', 'Queen Bed']
       },
       {
@@ -169,7 +169,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Dhani Deluxe Room',
         countBadge: 'Village Style Rooms',
         description: 'Cozy traditional room blending rustic charm with modern comfort, offering garden access and quiet surroundings.',
-        image: '/images/pushkar/pushkar-room-2.jpg',
+        image: '/images/pushkar-gallery/ChatGPT Image Aug 20, 2026, 09_12_00 PM.png',
         tags: ['AC', 'Free WiFi', 'Garden Access', 'Rustic Charm']
       }
     ],
@@ -180,12 +180,11 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-campground', title: 'Cultural Courtyard', description: 'Spacious central courtyard for relaxation, folk art workshops and tea time.' }
     ],
     gallery: [
-      { id: 'pg1', url: '/images/pushkar/pushkar-hero.png', alt: 'Pushkar Dhani village resort exterior' },
-      { id: 'pg2', url: '/images/pushkar/pushkar-about.jpg', alt: 'Bonfire night and open courtyard at Pushkar Dhani' },
-      { id: 'pg3', url: '/images/pushkar/pushkar-g1.jpg', alt: 'Traditional Rajasthani cottage & garden' },
-      { id: 'pg4', url: '/images/pushkar/pushkar-g2.jpg', alt: 'Cultural folk performance stage' },
-      { id: 'pg5', url: '/images/pushkar/pushkar-g3.jpg', alt: 'Authentic village dining setup' },
-      { id: 'pg6', url: '/images/pushkar/pushkar-g4.jpg', alt: 'Desert camel safari trail in Pushkar' }
+      { id: 'pg1', url: '/images/pushkar-gallery/pushkar reimagine.png', alt: 'Pushkar Dhani Village Resort Main Facade & Courtyard' },
+      { id: 'pg2', url: '/images/pushkar-gallery/ChatGPT Image Aug 20, 2026, 09_10_12 PM.png', alt: 'Sacred Pushkar Lake Ghats & Sunset Vista' },
+      { id: 'pg3', url: '/images/pushkar-gallery/ChatGPT Image Aug 20, 2026, 09_11_19 PM.png', alt: 'Heritage Royal Cottage Bedroom Interior' },
+      { id: 'pg4', url: '/images/pushkar-gallery/ChatGPT Image Aug 20, 2026, 09_12_00 PM.png', alt: 'Cultural Dhani Courtyard & Folk Performance Area' },
+      { id: 'pg5', url: '/images/pushkar-gallery/ChatGPT Image Aug 20, 2026, 09_12_53 PM.png', alt: 'Open-Air Al-Fresco Dining Terrace & Garden Lawn' }
     ]
   },
   {

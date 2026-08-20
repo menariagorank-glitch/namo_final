@@ -61,7 +61,7 @@ const HOTEL_PINS: HotelPin[] = [
     lng: 75.3000,
     slug: 'pushkar-dhani',
     stemH: 1.070,
-    image: '/images/pushkar-dhani.png',
+    image: '/images/pushkar-gallery/pushkar reimagine.png',
     desc: 'Cultural haven immersed in sacred Pushkar heritage & dunes.',
   },
   {
