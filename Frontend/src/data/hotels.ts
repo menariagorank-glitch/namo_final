@@ -73,8 +73,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-mountain',
     location: 'Panther Point, Kumbhalgarh, Rajasthan',
     city: 'Kumbhalgarh',
-    heroImage: '/images/kumbhalgarh/sunhill-hero.jpg',
-    aboutImage: '/images/kumbhalgarh/sunhill-about.jpg',
+    heroImage: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 06_57_42 PM.png',
+    aboutImage: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 08_52_21 PM.png',
     badge: 'Luxury Resort',
     address: 'Sun Hill Resort, Panther Point, Kumbhalgarh, Rajasthan 313325',
     landmark: 'Located at Panther Point, Kumbhalgarh — Aravalli Hills, Rajasthan, India',
@@ -100,7 +100,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Super Deluxe Room',
         countBadge: '04 Super Deluxe Rooms',
         description: 'Luxury hilltop rooms featuring king bedding, private balcony overlooking Panther Point, air-conditioning, en-suite bathroom, and elegant furnishings.',
-        image: '/images/kumbhalgarh/sunhill-room-1.jpg',
+        image: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 08_53_55 PM.png',
         tags: ['AC', 'Free WiFi', 'Panther Point View', 'King Bed', 'Balcony']
       },
       {
@@ -108,7 +108,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Deluxe Room',
         countBadge: '02 Deluxe Rooms',
         description: 'Cozy and stylish mountain-facing rooms equipped with air-conditioning, soft bedding, modern bathroom, and peaceful hill vistas.',
-        image: '/images/kumbhalgarh/sunhill-room-2.jpg',
+        image: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 08_56_49 PM.png',
         tags: ['AC', 'Free WiFi', 'Hill View', 'Double Bed', 'Intercom']
       }
     ],
@@ -119,12 +119,11 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-square-parking', title: 'Ample Free Parking', description: 'Secure and spacious parking area for personal vehicles and tour coaches.' }
     ],
     gallery: [
-      { id: 'sg1', url: '/images/kumbhalgarh/sunhill-hero.jpg', alt: 'Sun Hill Resort exterior and hill view' },
-      { id: 'sg2', url: '/images/kumbhalgarh/sunhill-about.jpg', alt: 'Resort pool overlooking Aravalli hills' },
-      { id: 'sg3', url: '/images/kumbhalgarh/sunhill-g1.jpg', alt: 'Super deluxe room interior' },
-      { id: 'sg4', url: '/images/kumbhalgarh/sunhill-g2.jpg', alt: 'Resort garden & dining terrace' },
-      { id: 'sg5', url: '/images/kumbhalgarh/sunhill-g3.jpg', alt: 'Hilltop swimming pool sunset' },
-      { id: 'sg6', url: '/images/kumbhalgarh/sunhill-g4.jpg', alt: 'Panther Point mountain view' }
+      { id: 'sg1', url: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 06_57_42 PM.png', alt: 'Sun Hill Resort Exterior & Panoramic Aravalli Hills' },
+      { id: 'sg2', url: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 08_52_21 PM.png', alt: 'Hilltop Swimming Pool & Sun Deck' },
+      { id: 'sg3', url: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 08_53_55 PM.png', alt: 'Super Deluxe Bed Suite with Mountain View Balcony' },
+      { id: 'sg4', url: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 08_56_49 PM.png', alt: 'Deluxe Room Interior & Modern Bath Amenities' },
+      { id: 'sg5', url: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 08_58_33 PM.png', alt: 'Panoramic Resort Garden Terrace & Dining Pavilion' }
     ]
   },
   {

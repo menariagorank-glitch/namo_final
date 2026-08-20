@@ -17,7 +17,7 @@ const SLIDES = [
   },
   {
     id: 2,
-    image: '/images/sun-hill-resort.jpg',
+    image: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 06_57_42 PM.png',
     alt: 'Sun Hill Resort — Panther Point, Kumbhalgarh',
     location: 'Sun Hill Resort',
     sub: 'Kumbhalgarh, Rajasthan',

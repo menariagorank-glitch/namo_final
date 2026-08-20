@@ -49,7 +49,7 @@ const HOTEL_PINS: HotelPin[] = [
     lng: 73.7000,
     slug: 'sun-hill-resort',
     stemH: 1.095,
-    image: '/images/sun-hill-resort.jpg',
+    image: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 06_57_42 PM.png',
     desc: 'Panoramics of Panther Point & the Great Wall of Kumbhalgarh.',
   },
   {
