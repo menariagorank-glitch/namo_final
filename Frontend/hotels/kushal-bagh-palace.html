@@ -70,7 +70,7 @@
     <!-- HERO BANNER -->
     <section class="page-hero" aria-label="The Kushal Bagh Palace hero">
       <img
-        src="../images/kushal-bagh-palace.jpg"
+        src="../images/kushalbagh-gallery/kushal-palace-night-architecture.png"
         alt="The Kushal Bagh Palace — Royal heritage hotel in Udaipur"
         class="page-hero__img"
         loading="eager"
@@ -117,8 +117,8 @@
         <div class="hotel-about__grid">
           <div class="reveal from-right">
             <img
-              src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80"
-              alt="Grand palace arched corridor with intricate carvings"
+              src="../images/kushalbagh-gallery/kushal-lawn-garden.png"
+              alt="The Kushal Bagh Palace lush lawn and royal architecture"
               class="hotel-about__img"
               loading="lazy"
             />
@@ -158,7 +158,7 @@
         <div class="rooms-grid">
           <div class="room-card reveal reveal-delay-1">
             <div class="room-card__img-wrap">
-              <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=700&q=80" alt="Super Deluxe Room" class="room-card__img" loading="lazy" />
+              <img src="../images/kushalbagh-gallery/kushal-luxury-bedroom.png" alt="Super Deluxe Room" class="room-card__img" loading="lazy" />
             </div>
             <div class="room-card__body">
               <span class="room-card__badge" style="background:var(--color-gold);color:#000;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;display:inline-block;margin-bottom:8px;">07 Super Deluxe Rooms</span>
@@ -175,7 +175,7 @@
           </div>
           <div class="room-card reveal reveal-delay-2">
             <div class="room-card__img-wrap">
-              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=80" alt="Deluxe Room" class="room-card__img" loading="lazy" />
+              <img src="../images/kushalbagh-gallery/kushal-deluxe-room-interior.png" alt="Deluxe Room" class="room-card__img" loading="lazy" />
             </div>
             <div class="room-card__body">
               <span class="room-card__badge" style="background:var(--color-gold);color:#000;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;display:inline-block;margin-bottom:8px;">12 Deluxe Rooms</span>
@@ -191,7 +191,7 @@
           </div>
           <div class="room-card reveal reveal-delay-3">
             <div class="room-card__img-wrap">
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80" alt="Family Room" class="room-card__img" loading="lazy" />
+              <img src="../images/kushalbagh-gallery/kushal-poolside-dining.png" alt="Family Room" class="room-card__img" loading="lazy" />
             </div>
             <div class="room-card__body">
               <span class="room-card__badge" style="background:var(--color-gold);color:#000;padding:2px 10px;border-radius:12px;font-size:12px;font-weight:600;display:inline-block;margin-bottom:8px;">01 Family Room</span>
@@ -235,37 +235,74 @@
       <div class="container">
         <div class="section-header reveal">
           <p class="section-label">Gallery</p>
-          <h2 id="gallery-heading">A Glimpse of The Palace</h2>
+          <h2 id="gallery-heading">Images &amp; Gallery</h2>
           <div class="divider divider--center"></div>
         </div>
-        <div class="hotel-gallery-grid">
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=900&q=80" alt="Palace exterior view" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        <div class="gc-wrapper" role="region" aria-label="Photo gallery">
+          <button class="gc-arrow gc-arrow--prev" id="gc-prev" aria-label="Previous images" disabled>
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="gc-viewport">
+            <div class="gc-track">
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="../images/kushalbagh-gallery/kushal-palace-facade-dusk.png" alt="The Kushal Bagh Palace Illumination at Dusk" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="../images/kushalbagh-gallery/kushal-palace-night-architecture.png" alt="Grand Palace Architecture &amp; Manicured Courtyard Lawn" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="../images/kushalbagh-gallery/kushal-lawn-garden.png" alt="Lush Green Palace Lawn &amp; Palm Gardens" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="../images/kushalbagh-gallery/kushal-poolside-dining.png" alt="Poolside Candlelight Dining Under Palace Arches" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="../images/kushalbagh-gallery/kushal-pool-fountain.png" alt="Royal Poolside Fountain &amp; Evening Courtyard" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="../images/kushalbagh-gallery/kushal-luxury-bedroom.png" alt="Palace Luxury Bedroom Suite with Swan Decor" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="../images/kushalbagh-gallery/kushal-deluxe-room-interior.png" alt="Spacious Heritage Room with Hand-Painted Fresco Ceiling" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="../images/kushalbagh-gallery/kushal-palace-entrance.png" alt="Grand Palace Entrance &amp; Paved Parking Area" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+            </div>
           </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1564501049559-7a72e6b43303?auto=format&fit=crop&w=600&q=80" alt="Palace lobby interior" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80" alt="Heritage suite bedroom" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1517840901100-8179e982acb7?auto=format&fit=crop&w=600&q=80" alt="Palace swimming pool" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Restaurant dining" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=600&q=80" alt="Palace garden pathways" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
+          <button class="gc-arrow gc-arrow--next" id="gc-next" aria-label="Next images">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <div class="gc-dots" role="tablist" aria-label="Gallery pages"></div>
         </div>
       </div>
     </section>
+
+
 
     <!-- EXPERIENCES / ACTIVITIES -->
     <section class="hotel-section hotel-experiences" id="activities" aria-labelledby="activities-heading">

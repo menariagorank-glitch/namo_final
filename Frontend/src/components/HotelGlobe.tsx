@@ -263,30 +263,31 @@ export const HotelGlobe: React.FC = () => {
     let dragDelta  = 0;
     let prevX = 0, prevY = 0;
     let currentHoverId: string | null = null;
+    let currentHoverPin: HotelPin | null = null;
 
     let targetZ    = DEFAULT_ZOOM;
     let targetRotX = DEFAULT_ROT_X;
     let targetRotY = DEFAULT_ROT_Y;
 
-    // Smooth Nearest-Pin Hover calculation in 2D Screen Space (zero overlapping flickering)
-    const checkHover = (clientMouseX: number, clientMouseY: number) => {
+    // Direct Hit-Test Helper: Finds pin within screen pixel radius (checks both tip & base)
+    const findPinAt = (clientMouseX: number, clientMouseY: number, radius = 48): HotelPin | null => {
       const rect = renderer.domElement.getBoundingClientRect();
       const mouseX = clientMouseX - rect.left;
       const mouseY = clientMouseY - rect.top;
 
       let closestPin: HotelPin | null = null;
-      let minDistanceSq = 38 * 38; // 38px smooth hover radius
+      let minDistanceSq = radius * radius;
 
       const tempPos = new THREE.Vector3();
 
       for (const pinMesh of pinMeshes) {
+        // 1. Check tip position
         pinMesh.getWorldPosition(tempPos);
-        const proj = tempPos.clone().project(camera);
+        const projTip = tempPos.clone().project(camera);
 
-        // Check if pin is on front-side facing camera
-        if (proj.z < 1.0) {
-          const screenX = (proj.x * 0.5 + 0.5) * rect.width;
-          const screenY = (-proj.y * 0.5 + 0.5) * rect.height;
+        if (projTip.z < 1.0) {
+          const screenX = (projTip.x * 0.5 + 0.5) * rect.width;
+          const screenY = (-projTip.y * 0.5 + 0.5) * rect.height;
           const dx = mouseX - screenX;
           const dy = mouseY - screenY;
           const distSq = dx * dx + dy * dy;
@@ -296,9 +297,36 @@ export const HotelGlobe: React.FC = () => {
             closestPin = pinMesh.userData as HotelPin;
           }
         }
+
+        // 2. Check base anchor position on globe surface
+        const hotel = pinMesh.userData as HotelPin;
+        const baseVec = latLngTo3D(hotel.lat, hotel.lng, 1.002);
+        baseVec.applyMatrix4(group.matrixWorld);
+        const projBase = baseVec.project(camera);
+
+        if (projBase.z < 1.0) {
+          const screenX = (projBase.x * 0.5 + 0.5) * rect.width;
+          const screenY = (-projBase.y * 0.5 + 0.5) * rect.height;
+          const dx = mouseX - screenX;
+          const dy = mouseY - screenY;
+          const distSq = dx * dx + dy * dy;
+
+          if (distSq < minDistanceSq) {
+            minDistanceSq = distSq;
+            closestPin = hotel;
+          }
+        }
       }
 
+      return closestPin;
+    };
+
+    // Smooth Nearest-Pin Hover calculation in 2D Screen Space
+    const checkHover = (clientMouseX: number, clientMouseY: number) => {
+      const closestPin = findPinAt(clientMouseX, clientMouseY, 44);
+
       if (closestPin) {
+        currentHoverPin = closestPin;
         if (closestPin.id !== currentHoverId) {
           currentHoverId = closestPin.id;
           setHoveredPin(closestPin);
@@ -306,6 +334,7 @@ export const HotelGlobe: React.FC = () => {
         }
       } else if (currentHoverId !== null) {
         currentHoverId = null;
+        currentHoverPin = null;
         setHoveredPin(null);
         setHoverPos(null);
         renderer.domElement.style.cursor = 'grab';
@@ -340,12 +369,11 @@ export const HotelGlobe: React.FC = () => {
 
     const onMouseUp = (e: MouseEvent) => {
       isDragging = false;
-      renderer.domElement.style.cursor = 'grab';
-      if (dragDelta < 6) {
-        // Click: navigate if hovering a pin
-        if (currentHoverId && hoveredPin) {
-          navigate(`/hotels/${hoveredPin.slug}`);
-        }
+      const pinAtCursor = findPinAt(e.clientX, e.clientY, 48) || currentHoverPin;
+      renderer.domElement.style.cursor = pinAtCursor ? 'pointer' : 'grab';
+      if (dragDelta < 10 && pinAtCursor) {
+        // Direct click on pin → redirect to individual hotel page
+        navigate(`/hotels/${pinAtCursor.slug}`);
       }
       dragDelta = 0;
     };
@@ -411,11 +439,11 @@ export const HotelGlobe: React.FC = () => {
     };
 
     const onTouchEnd = (e: TouchEvent) => {
-      if (touchDragDelta < 8 && e.changedTouches.length === 1) {
+      if (touchDragDelta < 14 && e.changedTouches.length === 1) {
         const t = e.changedTouches[0];
-        checkHover(t.clientX, t.clientY);
-        if (currentHoverId && hoveredPin) {
-          navigate(`/hotels/${hoveredPin.slug}`);
+        const tappedPin = findPinAt(t.clientX, t.clientY, 52) || currentHoverPin;
+        if (tappedPin) {
+          navigate(`/hotels/${tappedPin.slug}`);
         }
       }
       touchDragDelta = 0;
@@ -535,14 +563,29 @@ export const HotelGlobe: React.FC = () => {
                 style={{
                   left: `${hoverPos.x}px`,
                   top: `${hoverPos.y}px`,
+                  cursor: 'pointer',
+                  pointerEvents: 'auto',
                 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(`/hotels/${hoveredPin.slug}`);
+                }}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate(`/hotels/${hoveredPin.slug}`);
+                  }
+                }}
+                title={`Explore ${hoveredPin.name}`}
               >
                 <div className="globe-pin-tooltip__icon">
                   <i className="fa-solid fa-crown" />
                 </div>
                 <div className="globe-pin-tooltip__info">
                   <span className="globe-pin-tooltip__name">{hoveredPin.name}</span>
-                  <span className="globe-pin-tooltip__city">{hoveredPin.city}, RAJASTHAN</span>
+                  <span className="globe-pin-tooltip__city">{hoveredPin.city}, RAJASTHAN · <span style={{ color: 'var(--color-gold-light, #d4af37)', textDecoration: 'underline' }}>Explore &rarr;</span></span>
                 </div>
               </div>
             )}
@@ -551,7 +594,12 @@ export const HotelGlobe: React.FC = () => {
 
         {/* Taj Royal Property Card on Hover/Click */}
         {hoveredPin ? (
-          <div className="taj-globe-card" aria-live="polite">
+          <div
+            className="taj-globe-card"
+            aria-live="polite"
+            style={{ cursor: 'pointer' }}
+            onClick={() => navigate(`/hotels/${hoveredPin.slug}`)}
+          >
             <div className="taj-globe-card__media">
               <img
                 src={hoveredPin.image}
@@ -569,7 +617,10 @@ export const HotelGlobe: React.FC = () => {
               <p className="taj-globe-card__desc">{hoveredPin.desc}</p>
               <button
                 className="taj-globe-card__btn"
-                onClick={() => navigate(`/hotels/${hoveredPin.slug}`)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(`/hotels/${hoveredPin.slug}`);
+                }}
               >
                 <span>Explore Property</span>
                 <i className="fa-solid fa-arrow-right" />
@@ -579,7 +630,7 @@ export const HotelGlobe: React.FC = () => {
         ) : (
           <div className="taj-globe-hint">
             <i className="fa-solid fa-compass" />
-            <span>Hover or tap any royal golden pin on the globe to preview NAMO destinations</span>
+            <span>Hover or tap any royal golden pin on the globe to explore NAMO destinations</span>
           </div>
         )}
       </div>

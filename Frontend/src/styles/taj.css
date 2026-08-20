@@ -863,87 +863,343 @@
 }
 
 /* ============================================================
-   GALLERY
+   GALLERY — White & Saffron Royal Aesthetic
    ============================================================ */
-.taj-gallery {
-  background: var(--color-bg);
-}
 
-.taj-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: auto auto;
-  gap: 0.75rem;
-}
-
-.taj-gallery-grid > :nth-child(1),
-.taj-gallery-grid > :nth-child(5) {
-  grid-column: span 2;
-}
-
-@media (max-width: 900px) {
-  .taj-gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .taj-gallery-grid > :nth-child(1),
-  .taj-gallery-grid > :nth-child(5) {
-    grid-column: span 1;
-  }
-}
-
-@media (max-width: 540px) {
-  .taj-gallery-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.taj-gallery-item {
+.taj-gallery,
+#hotel-gallery,
+.hotel-gallery {
+  background: #FFFFFF;
   position: relative;
   overflow: hidden;
-  border: none;
-  background: none;
-  cursor: pointer;
-  aspect-ratio: 4/3;
-  display: block;
-  border-radius: 3px;
+  padding-block: clamp(4.5rem, 6.5vw, 7rem);
 }
 
-.taj-gallery-item img {
+/* Wide container for gallery so the 4 cards have generous breathing room and size */
+.taj-gallery .container,
+#hotel-gallery .container,
+.hotel-gallery .container {
+  max-width: 1440px;
+  width: 100%;
+}
+
+/* Subtle warm background accent glow */
+.taj-gallery::before,
+#hotel-gallery::before,
+.hotel-gallery::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1400px;
+  height: 100%;
+  background: radial-gradient(circle at 50% 10%, rgba(230, 85, 18, 0.035) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Section Header Typography */
+.taj-gallery .taj-section-header,
+#hotel-gallery .taj-section-header,
+.hotel-gallery .taj-section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.taj-gallery .taj-kicker,
+#hotel-gallery .taj-kicker,
+.hotel-gallery .taj-kicker {
+  color: #e65512;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.taj-gallery .taj-section-header h2,
+#hotel-gallery .taj-section-header h2,
+.hotel-gallery .taj-section-header h2 {
+  font-family: var(--font-heading, 'Playfair Display', Georgia, serif);
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+  font-weight: 400;
+  color: #2B2320;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.taj-gallery .taj-rule,
+#hotel-gallery .taj-rule,
+.hotel-gallery .taj-rule {
+  width: 50px;
+  height: 2.5px;
+  background: #e65512;
+  margin: 1.2rem auto;
+  border-radius: 2px;
+}
+
+.taj-gallery .taj-section-header p:last-child,
+#hotel-gallery .taj-section-header p:last-child,
+.hotel-gallery .taj-section-header p:last-child {
+  color: #7A6A65;
+  font-size: 1.05rem;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ── Gallery Carousel (gc-*) ── */
+.gc-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0.5rem 2.8rem 4.2rem;
+}
+
+/* Viewport clips the sliding track */
+.gc-viewport {
+  overflow: hidden;
+  border-radius: 18px;
+  width: 100%;
+  padding-block: 12px;
+  margin-block: -12px;
+}
+
+/* Sliding track */
+.gc-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Individual card — Much larger, commanding presence! */
+.gc-card {
+  position: relative;
+  flex: 0 0 calc(25% - 1.125rem);
+  width: calc(25% - 1.125rem);
+  border-radius: 18px;
+  cursor: pointer;
+  background: #FFFFFF;
+  border: 1.5px solid rgba(230, 85, 18, 0.1);
+  box-shadow: 
+    0 10px 28px rgba(43, 35, 32, 0.07),
+    0 2px 8px rgba(230, 85, 18, 0.04);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+  overflow: hidden;
+}
+
+.gc-card:hover {
+  transform: translateY(-8px);
+  border-color: #e65512;
+  box-shadow:
+    0 22px 48px rgba(230, 85, 18, 0.18),
+    0 6px 18px rgba(43, 35, 32, 0.08);
+}
+
+/* Large, tall image container */
+.gc-card__img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
+  min-height: 340px;
+  overflow: hidden;
+  display: block;
+  background: #F2ECE4;
+}
+
+.gc-card__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
 }
 
-.taj-gallery-item:hover img {
-  transform: scale(1.06);
+.gc-card:hover .gc-card__img {
+  transform: scale(1.07);
+  filter: saturate(1.08) contrast(1.02);
 }
 
-.taj-gallery-item__overlay {
+/* Saffron & Charcoal Gradient Overlay on Hover */
+.gc-card__overlay {
   position: absolute;
   inset: 0;
-  background: rgba(43,35,32,0);
+  background: linear-gradient(
+    to top,
+    rgba(35, 25, 20, 0.65) 0%,
+    rgba(230, 85, 18, 0.25) 50%,
+    transparent 100%
+  );
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.3s ease;
-}
-
-.taj-gallery-item__overlay i {
-  color: #fff;
-  font-size: 1.4rem;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.taj-gallery-item:hover .taj-gallery-item__overlay {
-  background: rgba(43,35,32,0.28);
+.gc-card__overlay i {
+  color: #e65512;
+  background: #FFFFFF;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transform: translateY(14px) scale(0.85);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+  opacity: 0;
 }
 
-.taj-gallery-item:hover .taj-gallery-item__overlay i {
+.gc-card:hover .gc-card__overlay {
   opacity: 1;
 }
+
+.gc-card:hover .gc-card__overlay i {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ── Arrow navigation ── */
+.gc-arrow {
+  position: absolute;
+  top: calc(50% - 2.1rem);
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: #2B2320;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+  box-shadow: 0 6px 20px rgba(43, 35, 32, 0.25);
+}
+
+.gc-arrow--prev {
+  left: 0;
+}
+
+.gc-arrow--next {
+  right: 0;
+}
+
+.gc-arrow:hover:not(:disabled) {
+  background: #e65512;
+  color: #FFFFFF;
+  box-shadow: 0 8px 26px rgba(230, 85, 18, 0.45);
+  transform: translateY(-50%) scale(1.12);
+}
+
+.gc-arrow--prev:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.12) translateX(-2px);
+}
+
+.gc-arrow--next:hover:not(:disabled) {
+  transform: translateY(-50%) scale(1.12) translateX(2px);
+}
+
+.gc-arrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  transform: translateY(-50%);
+}
+
+/* ── Dot indicators ── */
+.gc-dots {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.5rem 1rem;
+}
+
+.gc-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: #D9D0C7;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gc-dot:hover:not(.gc-dot--active) {
+  background: #B5A89C;
+}
+
+.gc-dot--active {
+  background: #e65512;
+  width: 30px;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(230, 85, 18, 0.4);
+}
+
+/* ── Responsive adjustments ── */
+@media (max-width: 1100px) {
+  .gc-card {
+    flex: 0 0 calc(33.333% - 1rem);
+    width: calc(33.333% - 1rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .gc-wrapper {
+    padding: 0.5rem 1.8rem 3.8rem;
+  }
+  .gc-card {
+    flex: 0 0 calc(50% - 0.75rem);
+    width: calc(50% - 0.75rem);
+  }
+  .gc-card__img-wrap {
+    min-height: 280px;
+  }
+  .gc-arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 540px) {
+  .gc-wrapper {
+    padding: 0.5rem 1.2rem 3.5rem;
+  }
+  .gc-card {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+  .gc-card__img-wrap {
+    aspect-ratio: 4 / 3.8;
+    min-height: 260px;
+  }
+  .gc-track {
+    gap: 1rem;
+  }
+}
+
 
 /* ============================================================
    EVENTS
@@ -1757,83 +2013,10 @@ a.taj-contact-pod:hover {
   line-height: 1.65;
 }
 
-/* Gallery Grid */
-.taj-gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  grid-auto-rows: 250px;
-}
 
-.taj-gallery-item {
-  position: relative;
-  border-radius: 4px;
-  overflow: hidden;
-  cursor: pointer;
-  border: 1px solid rgba(201, 162, 39, 0.15);
-}
+/* (Gallery styles shared via gc-* carousel rules above) */
 
-.taj-gallery-item--large {
-  grid-column: span 2;
-  grid-row: span 2;
-}
 
-@media (max-width: 768px) {
-  .taj-gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 200px;
-  }
-  .taj-gallery-item--large {
-    grid-column: span 2;
-    grid-row: span 1;
-  }
-}
-@media (max-width: 480px) {
-  .taj-gallery-grid {
-    grid-template-columns: 1fr;
-  }
-  .taj-gallery-item--large {
-    grid-column: span 1;
-  }
-}
-
-.taj-gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s ease;
-}
-
-.taj-gallery-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(15, 12, 10, 0.55);
-  backdrop-filter: blur(2px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.taj-gallery-overlay i {
-  color: var(--color-gold);
-  font-size: 2.2rem;
-  transform: scale(0.6);
-  transition: transform 0.3s ease;
-}
-
-.taj-gallery-item:hover img {
-  transform: scale(1.06);
-}
-
-.taj-gallery-item:hover .taj-gallery-overlay {
-  opacity: 1;
-}
-
-.taj-gallery-item:hover .taj-gallery-overlay i {
-  transform: scale(1);
-}
 
 /* Contact Section */
 .taj-contact-link {

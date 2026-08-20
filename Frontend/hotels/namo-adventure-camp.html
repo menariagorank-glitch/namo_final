@@ -192,17 +192,29 @@
     <!-- GALLERY -->
     <section class="hotel-section hotel-gallery hotel-section--bg-cream" id="gallery" aria-labelledby="gallery-heading">
       <div class="container">
-        <div class="section-header reveal"><p class="section-label">Gallery</p><h2 id="gallery-heading">Jawai in Pictures</h2><div class="divider divider--center"></div></div>
-        <div class="hotel-gallery-grid">
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=900&q=80" alt="Jawai granite hills landscape" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80" alt="Wild leopard in Jawai" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1561362746-0b3b9b2a571c?auto=format&fit=crop&w=600&q=80" alt="Jawai dam reservoir" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=600&q=80" alt="Safari tent camp" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Campfire evening" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Camp dining" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="section-header reveal"><p class="section-label">Gallery</p><h2 id="gallery-heading">Images &amp; Gallery</h2><div class="divider divider--center"></div></div>
+        <div class="gc-wrapper" role="region" aria-label="Photo gallery">
+          <button class="gc-arrow gc-arrow--prev" id="gc-prev" aria-label="Previous images" disabled>
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="gc-viewport">
+            <div class="gc-track">
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=900&q=80" alt="Jawai granite hills landscape" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80" alt="Wild leopard in Jawai" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1561362746-0b3b9b2a571c?auto=format&fit=crop&w=600&q=80" alt="Jawai dam reservoir" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=600&q=80" alt="Safari tent camp" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Campfire evening" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Camp dining" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+            </div>
+          </div>
+          <button class="gc-arrow gc-arrow--next" id="gc-next" aria-label="Next images">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <div class="gc-dots" role="tablist" aria-label="Gallery pages"></div>
         </div>
       </div>
     </section>
+
 
     <!-- ACTIVITIES -->
     <section class="hotel-section hotel-experiences" id="activities" aria-labelledby="activities-heading">

@@ -9,8 +9,8 @@ export const HOTELS_DATA: Hotel[] = [
     propertyTypeIcon: 'fa-solid fa-crown',
     location: 'Savina, Udaipur, Rajasthan',
     city: 'Udaipur',
-    heroImage: '/images/kushal-bagh/kushal-hero.jpg',
-    aboutImage: '/images/kushal-bagh/kushal-about.jpg',
+    heroImage: '/images/kushalbagh-gallery/kushal-palace-night-architecture.png',
+    aboutImage: '/images/kushalbagh-gallery/kushal-lawn-garden.png',
     badge: 'Heritage Palace',
     address: '02, Surya Nagar, The Kushal Bagh Palace, Savina, Udaipur, Rajasthan 313002',
     landmark: 'Located at Savina, near City Palace & Lake Pichola circuit — Udaipur, Rajasthan',
@@ -36,7 +36,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Royal Pool Suite',
         countBadge: 'Pool Villa Suites',
         description: 'Palatial suite featuring direct pool access, private loungers, hand-carved stone decor, king-size canopy bed, and opulent marble bathroom.',
-        image: '/images/pool.png',
+        image: '/images/kushalbagh-gallery/kushal-poolside-dining.png',
         tags: ['AC', 'Private Pool Access', 'Royal Canopy Bed', 'Pool View', 'Mini Bar']
       },
       {
@@ -44,7 +44,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Palace Deluxe Room',
         countBadge: 'Luxury Deluxe',
         description: 'Spacious room featuring traditional Rajasthani decor, plush bedding, air conditioning, modern amenities, and serene garden views.',
-        image: '/images/accomodation.png',
+        image: '/images/kushalbagh-gallery/kushal-luxury-bedroom.png',
         tags: ['AC', 'Free WiFi', 'King Bed', 'Garden View', 'Flat Screen TV']
       }
     ],
@@ -55,12 +55,14 @@ export const HOTELS_DATA: Hotel[] = [
       { icon: 'fa-solid fa-champagne-glasses', title: 'Event & Banquet Lawns', description: 'Grand manicured lawns suitable for luxury weddings and corporate galas.' }
     ],
     gallery: [
-      { id: 'g1', url: '/images/kushal-bagh/kushal-g1.jpg', alt: 'Manicured Lawn & Palace Façade' },
-      { id: 'g2', url: '/images/kushal-bagh/kushal-g2.jpg', alt: 'The Kushal Bagh Palace Architecture' },
-      { id: 'g3', url: '/images/kushal-bagh/kushal-g3.jpg', alt: 'Royal Bedroom Suite Decoration' },
-      { id: 'g4', url: '/images/kushal-bagh/kushal-g4.jpg', alt: 'Deluxe Room Bed & Amenities' },
-      { id: 'g5', url: '/images/kushal-bagh/kushal-g5.jpg', alt: 'Palace Resort Showcase' },
-      { id: 'g6', url: '/images/kushal-bagh/kushal-g6.jpg', alt: 'Royal Poolside & Courtyard View' }
+      { id: 'g1', url: '/images/kushalbagh-gallery/kushal-palace-facade-dusk.png', alt: 'The Kushal Bagh Palace Illumination at Dusk' },
+      { id: 'g2', url: '/images/kushalbagh-gallery/kushal-palace-night-architecture.png', alt: 'Grand Palace Architecture & Manicured Courtyard Lawn' },
+      { id: 'g3', url: '/images/kushalbagh-gallery/kushal-lawn-garden.png', alt: 'Lush Green Palace Lawn & Palm Gardens' },
+      { id: 'g4', url: '/images/kushalbagh-gallery/kushal-poolside-dining.png', alt: 'Poolside Candlelight Dining Under Palace Arches' },
+      { id: 'g5', url: '/images/kushalbagh-gallery/kushal-pool-fountain.png', alt: 'Royal Poolside Fountain & Evening Courtyard' },
+      { id: 'g6', url: '/images/kushalbagh-gallery/kushal-luxury-bedroom.png', alt: 'Palace Luxury Bedroom Suite with Swan Decor' },
+      { id: 'g7', url: '/images/kushalbagh-gallery/kushal-deluxe-room-interior.png', alt: 'Spacious Heritage Room with Hand-Painted Fresco Ceiling' },
+      { id: 'g8', url: '/images/kushalbagh-gallery/kushal-palace-entrance.png', alt: 'Grand Palace Entrance & Paved Parking Area' }
     ]
   },
   {

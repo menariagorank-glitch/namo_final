@@ -196,37 +196,61 @@
       <div class="container">
         <div class="section-header reveal">
           <p class="section-label">Gallery</p>
-          <h2 id="gallery-heading">Sun Hill Resort in Pictures</h2>
+          <h2 id="gallery-heading">Images &amp; Gallery</h2>
           <div class="divider divider--center"></div>
         </div>
-        <div class="hotel-gallery-grid">
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1580893246395-52aead81f080?auto=format&fit=crop&w=900&q=80" alt="Resort exterior hill view" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+        <div class="gc-wrapper" role="region" aria-label="Photo gallery">
+          <button class="gc-arrow gc-arrow--prev" id="gc-prev" aria-label="Previous images" disabled>
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="gc-viewport">
+            <div class="gc-track">
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="https://images.unsplash.com/photo-1580893246395-52aead81f080?auto=format&fit=crop&w=900&q=80" alt="Resort exterior hill view" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Infinity pool at sunset" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="https://images.unsplash.com/photo-1612892483236-52d32a0e0ac1?auto=format&fit=crop&w=600&q=80" alt="Kumbhalgarh Fort nearby" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80" alt="Resort suite room" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Hill view dining restaurant" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+              <div class="gc-card">
+                <div class="gc-card__img-wrap">
+                  <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Bonfire at resort" loading="lazy" class="gc-card__img" />
+                </div>
+                <div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+              </div>
+            </div>
           </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=600&q=80" alt="Infinity pool at sunset" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1612892483236-52d32a0e0ac1?auto=format&fit=crop&w=600&q=80" alt="Kumbhalgarh Fort nearby" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=600&q=80" alt="Resort suite room" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=600&q=80" alt="Hill view dining restaurant" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
-          <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Bonfire at resort" loading="lazy" />
-            <div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
-          </div>
+          <button class="gc-arrow gc-arrow--next" id="gc-next" aria-label="Next images">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <div class="gc-dots" role="tablist" aria-label="Gallery pages"></div>
         </div>
       </div>
     </section>
+
 
     <!-- ACTIVITIES -->
     <section class="hotel-section hotel-experiences" id="activities" aria-labelledby="activities-heading">

@@ -206,17 +206,29 @@
     <!-- GALLERY -->
     <section class="hotel-section hotel-gallery hotel-section--bg-cream" id="gallery" aria-labelledby="gallery-heading">
       <div class="container">
-        <div class="section-header reveal"><p class="section-label">Gallery</p><h2 id="gallery-heading">The Desert Camp in Pictures</h2><div class="divider divider--center"></div></div>
-        <div class="hotel-gallery-grid">
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80" alt="Tent camp on dunes" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80" alt="Desert sunset" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80" alt="Camel safari at golden hour" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=600&q=80" alt="Jaisalmer fort" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Bonfire under desert stars" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
-          <div class="gallery-item"><img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=600&q=80" alt="Folk music performance" loading="lazy" /><div class="gallery-item__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+        <div class="section-header reveal"><p class="section-label">Gallery</p><h2 id="gallery-heading">Images &amp; Gallery</h2><div class="divider divider--center"></div></div>
+        <div class="gc-wrapper" role="region" aria-label="Photo gallery">
+          <button class="gc-arrow gc-arrow--prev" id="gc-prev" aria-label="Previous images" disabled>
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          </button>
+          <div class="gc-viewport">
+            <div class="gc-track">
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80" alt="Tent camp on dunes" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80" alt="Desert sunset" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80" alt="Camel safari at golden hour" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=600&q=80" alt="Jaisalmer fort" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80" alt="Bonfire under desert stars" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+              <div class="gc-card"><div class="gc-card__img-wrap"><img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=600&q=80" alt="Folk music performance" loading="lazy" class="gc-card__img" /></div><div class="gc-card__overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div></div>
+            </div>
+          </div>
+          <button class="gc-arrow gc-arrow--next" id="gc-next" aria-label="Next images">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </button>
+          <div class="gc-dots" role="tablist" aria-label="Gallery pages"></div>
         </div>
       </div>
     </section>
+
 
     <!-- ACTIVITIES -->
     <section class="hotel-section hotel-experiences" id="activities" aria-labelledby="activities-heading">

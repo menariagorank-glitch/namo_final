@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { HOTELS_DATA } from '../data/hotels';
 import { Hotel } from '../types/hotel';
 import { GalleryLightbox } from '../components/GalleryLightbox';
+import { GalleryCarousel } from '../components/GalleryCarousel';
 import { ContactForm } from '../components/ContactForm';
 import { useScrollReveal } from '../components/ScrollReveal';
 
@@ -221,23 +222,14 @@ export const HotelDetailPage: React.FC = () => {
           <div className="container">
             <div className="taj-section-header fade-reveal">
               <p className="taj-kicker">Gallery</p>
-              <h2>Photos of {hotel.name}</h2>
+              <h2>Images &amp; Gallery</h2>
               <div className="taj-rule taj-rule--center"></div>
             </div>
-
-            <div className="taj-gallery-grid fade-reveal">
-              {hotel.gallery.map((gImg, idx) => (
-                <div
-                  key={gImg.id}
-                  className={`taj-gallery-item ${idx === 0 ? 'taj-gallery-item--large' : ''}`}
-                  onClick={() => openLightbox(gImg.url, gImg.alt)}
-                >
-                  <img src={gImg.url} alt={gImg.alt} loading="lazy" />
-                  <div className="taj-gallery-overlay">
-                    <i className="fa-solid fa-magnifying-glass-plus"></i>
-                  </div>
-                </div>
-              ))}
+            <div className="fade-reveal">
+              <GalleryCarousel
+                images={hotel.gallery.map(g => ({ url: g.url, alt: g.alt }))}
+                onImageClick={openLightbox}
+              />
             </div>
           </div>
         </section>

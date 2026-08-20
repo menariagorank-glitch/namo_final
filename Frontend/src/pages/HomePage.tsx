@@ -6,19 +6,19 @@ import { PropertiesCarousel } from '../components/PropertiesCarousel';
 import { HotelGlobe } from '../components/HotelGlobe';
 import { ContactForm } from '../components/ContactForm';
 import { GalleryLightbox } from '../components/GalleryLightbox';
+import { GalleryCarousel } from '../components/GalleryCarousel';
 import { HOTELS_DATA, EXPERIENCES_DATA, DESTINATIONS_DATA } from '../data/hotels';
 
 type LenisWindow = Window & { __lenis?: { scrollTo: (target: string | HTMLElement | number, options?: object) => void } };
 
 const GALLERY_IMAGES = [
-  { url: '/images/gallery/gallery-1.jpg', alt: 'The Kushal Bagh Palace — Udaipur' },
-  { url: '/images/gallery/gallery-2.jpg', alt: 'Namo Desert Camp — Jaisalmer Tents' },
-  { url: '/images/gallery/gallery-3.jpg', alt: 'Namo Adventure Camp — Jawai Wilderness' },
-  { url: '/images/gallery/gallery-4.jpg', alt: 'Pushkar Dhani — Village Resort' },
-  { url: '/images/gallery/gallery-5.jpg', alt: 'Sun Hill Resort — Kumbhalgarh View' },
-  { url: '/images/gallery/gallery-6.jpg', alt: 'Palace Courtyard & Pool — Udaipur' },
-  { url: '/images/gallery/gallery-7.jpg', alt: 'Starlit Bonfire & Dunes — Jaisalmer' },
-  { url: '/images/gallery/gallery-8.jpg', alt: 'Jawai Granite Hills & Safaris' },
+  { url: '/images/home-gallery/gallery-1.png', alt: 'The Kushal Bagh Palace — Royal Suite & Bedroom' },
+  { url: '/images/home-gallery/gallery-2.png', alt: 'Heritage Courtyard & Manicured Garden Lawns' },
+  { url: '/images/home-gallery/gallery-3.png', alt: 'Sparkling Luxury Swimming Pool & Sun Loungers' },
+  { url: '/images/home-gallery/gallery-4.png', alt: 'Royal Palace Architecture & Fine Dining' },
+  { url: '/images/home-gallery/gallery-5.png', alt: 'Namo Desert Camp — Starlit Dune Experience' },
+  { url: '/images/home-gallery/gallery-6.png', alt: 'Jawai Wilderness Camp & Granite Safari Views' },
+  { url: '/images/home-gallery/gallery-7.png', alt: 'Royal Wedding Lawns & Celebration Grandeur' },
 ];
 
 const scrollToId = (id: string) => {
@@ -178,25 +178,15 @@ export const HomePage: React.FC = () => {
         <div className="container">
           <div className="taj-section-header fade-reveal">
             <p className="taj-kicker">Gallery</p>
-            <h2 id="gallery-heading">Moments Captured</h2>
+            <h2 id="gallery-heading">Images &amp; Gallery</h2>
             <div className="taj-rule taj-rule--center" aria-hidden="true" />
             <p>Palaces, pools, dunes, safaris and the warmth of Rajasthani hospitality.</p>
           </div>
-          <div className="taj-gallery-grid fade-reveal">
-            {GALLERY_IMAGES.map((image, index) => (
-              <button
-                key={image.url}
-                className="taj-gallery-item"
-                onClick={() => setLightbox({ isOpen: true, src: image.url, alt: image.alt })}
-                aria-label={`View: ${image.alt}`}
-                id={`gallery-item-${index}`}
-              >
-                <img src={image.url} alt={image.alt} loading="lazy" />
-                <div className="taj-gallery-item__overlay" aria-hidden="true">
-                  <i className="fa-solid fa-magnifying-glass-plus" />
-                </div>
-              </button>
-            ))}
+          <div className="fade-reveal">
+            <GalleryCarousel
+              images={GALLERY_IMAGES}
+              onImageClick={(src, alt) => setLightbox({ isOpen: true, src, alt })}
+            />
           </div>
         </div>
       </section>
