@@ -113,7 +113,7 @@ export const Footer: React.FC = () => {
             </div>
             <div className="footer__contact-item">
               <i className="fa-solid fa-location-dot"></i>
-              <span>02, Surya Nagar, The Kushal Bagh Palace, Savina, Udaipur, Rajasthan</span>
+              <span>The Kushal Bagh Palace, Savina, Udaipur, Rajasthan</span>
             </div>
             <div className="footer__contact-item">
               <i className="fa-solid fa-phone"></i>

@@ -249,7 +249,7 @@ export const HomePage: React.FC = () => {
                 </a>
                 <div className="taj-contact-pod">
                   <i className="fa-solid fa-location-dot" />
-                  <span>02, Surya Nagar, Savina, Udaipur, Rajasthan</span>
+                  <span>The Kushal Bagh Palace, Savina, Udaipur, Rajasthan</span>
                 </div>
               </div>
             </div>

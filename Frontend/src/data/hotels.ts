@@ -12,7 +12,7 @@ export const HOTELS_DATA: Hotel[] = [
     heroImage: '/images/kushalbagh-gallery/kushal-palace-night-architecture.png',
     aboutImage: '/images/kushalbagh-gallery/kushal-lawn-garden.png',
     badge: 'Heritage Palace',
-    address: '02, Surya Nagar, The Kushal Bagh Palace, Savina, Udaipur, Rajasthan 313002',
+    address: 'The Kushal Bagh Palace, Savina, Udaipur, Rajasthan 313002',
     landmark: 'Located at Savina, near City Palace & Lake Pichola circuit — Udaipur, Rajasthan',
     phone: '+91 86902 78979',
     email: 'namohotelandtravel@gmail.com',
@@ -32,12 +32,12 @@ export const HOTELS_DATA: Hotel[] = [
     ],
     rooms: [
       {
-        id: 'kushal-royal-suite',
-        name: 'Royal Pool Suite',
-        countBadge: 'Pool Villa Suites',
-        description: 'Palatial suite featuring direct pool access, private loungers, hand-carved stone decor, king-size canopy bed, and opulent marble bathroom.',
-        image: '/images/kushalbagh-gallery/kushal-poolside-dining.png',
-        tags: ['AC', 'Private Pool Access', 'Royal Canopy Bed', 'Pool View', 'Mini Bar']
+        id: 'kushal-super-deluxe',
+        name: 'Super Deluxe Room',
+        countBadge: 'Super Deluxe Room',
+        description: 'Palatial super deluxe room featuring plush bedding, air conditioning, modern amenities, elegant decor, and serene views.',
+        image: '/images/Home/super delux.png',
+        tags: ['AC', 'Free WiFi', 'King Bed', 'Palace View', 'Mini Bar']
       },
       {
         id: 'kushal-deluxe-room',
@@ -108,7 +108,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Deluxe Room',
         countBadge: '02 Deluxe Rooms',
         description: 'Cozy and stylish mountain-facing rooms equipped with air-conditioning, soft bedding, modern bathroom, and peaceful hill vistas.',
-        image: '/images/kumbhalghar-gallery/ChatGPT Image Aug 20, 2026, 08_56_49 PM.png',
+        image: '/images/Home/kumb_deluxroom.png',
         tags: ['AC', 'Free WiFi', 'Hill View', 'Double Bed', 'Intercom']
       }
     ],
@@ -294,7 +294,7 @@ export const HOTELS_DATA: Hotel[] = [
         name: 'Safari Suite Cottage',
         countBadge: 'Wilderness Suite',
         description: 'Stone-crafted suite cottage designed with rustic elegance, featuring panoramic glass windows, outdoor lounge, air-conditioning, and luxury amenities.',
-        image: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_08_00 PM.png',
+        image: '/images/Home/gotu.png',
         tags: ['AC', 'Glass Windows', 'Mountain View', 'Lounge Deck', 'Free WiFi']
       }
     ],
@@ -308,7 +308,7 @@ export const HOTELS_DATA: Hotel[] = [
       { id: 'ag1', url: '/images/jawai-gallery/jawai reimagine.png', alt: 'Namo Adventure Camp Jawai Main Exterior & Wilderness Setup' },
       { id: 'ag2', url: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_06_28 PM.png', alt: 'Wilderness Leopard Safari & Granite Hills' },
       { id: 'ag3', url: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_06_48 PM.png', alt: 'Luxury Safari Tent Suite Interior Bed & Decor' },
-      { id: 'ag4', url: '/images/jawai-gallery/ChatGPT Image Aug 20, 2026, 09_08_00 PM.png', alt: 'Bush Dining & Starlit Campfire Pavilion' }
+      { id: 'ag4', url: '/images/Home/gotu.png', alt: 'Safari Suite Cottage' }
     ]
   }
 ];

@@ -30,7 +30,7 @@ export interface HotelGlobeConfig {
  *   lat=24.5539  lng=73.7051
  * These correspond to Savina, Udaipur, Rajasthan 313002.
  * Verify against physical address before production:
- *   02, Surya Nagar, The Kushal Bagh Palace, Savina, Udaipur, Rajasthan 313002
+ *   The Kushal Bagh Palace, Savina, Udaipur, Rajasthan 313002
  */
 export const NAMO_HOTEL_CONFIG: HotelGlobeConfig = {
   name: 'NAMO Hotel & Travel',
