@@ -23,8 +23,9 @@ async function apiRequest<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<{ data: T; success: boolean; message: string }> {
-  const envBaseUrl = import.meta.env.VITE_API_BASE_URL as string | undefined;
-  const baseUrl = (envBaseUrl || LocalStoreManager.getApiBaseUrl() || 'http://localhost:5000/api').replace(/\/$/, '');
+  const rawBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined) || LocalStoreManager.getApiBaseUrl() || 'http://localhost:5000/api';
+  const trimmedUrl = rawBaseUrl.trim().replace(/\/+$/, '');
+  const baseUrl = trimmedUrl.endsWith('/api') || trimmedUrl.endsWith('/api/v1') ? trimmedUrl : `${trimmedUrl}/api`;
 
   const envApiKey = import.meta.env.VITE_ADMIN_API_KEY as string | undefined;
   const apiKey = envApiKey || LocalStoreManager.getAdminApiKey();

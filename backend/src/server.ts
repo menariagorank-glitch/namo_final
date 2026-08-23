@@ -77,12 +77,15 @@ export const createApp = (): Application => {
   }
   app.use('/images', express.static(frontendImagesPath));
 
-  // Direct Enquiry Endpoints
+  // Direct Enquiry Endpoints (mounted under both /enquiry and /api/enquiry)
+  app.use('/enquiry', enquiryRoutes);
   app.use('/api/enquiry', enquiryRoutes);
+  app.use('/api/v1/enquiry', enquiryRoutes);
 
-  // API Routes (mounted under both /api and /api/v1 for backwards/version compatibility)
+  // API Routes (mounted under /, /api, and /api/v1 for complete flexibility)
   app.use('/api', apiRouter);
   app.use('/api/v1', apiRouter);
+  app.use('/', apiRouter);
 
 
 

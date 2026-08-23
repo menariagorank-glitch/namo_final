@@ -14,15 +14,19 @@ import {
   PACKAGES_DATA,
 } from '../data/hotels';
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const getApiBaseUrl = (): string => {
+  const raw = (import.meta.env.VITE_API_URL as string | undefined) || 'http://localhost:5000/api';
+  const trimmed = raw.trim().replace(/\/+$/, '');
+  return trimmed.endsWith('/api') || trimmed.endsWith('/api/v1') ? trimmed : `${trimmed}/api`;
+};
 
 async function safeFetch<T>(
   endpoint: string,
   fallbackData: T
 ): Promise<{ data: T; isFallback: boolean; error?: string }> {
   try {
-    const url = `${API_BASE_URL.replace(/\/$/, '')}/${endpoint.replace(/^\//, '')}`;
+    const baseUrl = getApiBaseUrl();
+    const url = `${baseUrl}/${endpoint.replace(/^\//, '')}`;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 4000);
 

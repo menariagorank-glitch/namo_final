@@ -60,10 +60,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     }
 
     try {
-      const baseApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-      const endpoint = baseApiUrl.endsWith('/enquiry')
-        ? baseApiUrl
-        : `${baseApiUrl.replace(/\/$/, '')}/enquiry`;
+      const rawApiUrl = (import.meta.env.VITE_API_URL as string | undefined) || 'http://localhost:5000/api';
+      const trimmedUrl = rawApiUrl.trim().replace(/\/+$/, '');
+      const baseUrl = trimmedUrl.endsWith('/api') || trimmedUrl.endsWith('/api/v1') ? trimmedUrl : `${trimmedUrl}/api`;
+      const endpoint = `${baseUrl}/enquiry`;
 
       const res = await fetch(endpoint, {
         method: 'POST',
