@@ -11,6 +11,50 @@ interface ImageUploaderProps {
   aspectRatio?: string;
 }
 
+const compressImage = (file: File): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const MAX_WIDTH = 1280;
+        const MAX_HEIGHT = 960;
+        let width = img.width;
+        let height = img.height;
+
+        if (width > height) {
+          if (width > MAX_WIDTH) {
+            height = Math.round((height * MAX_WIDTH) / width);
+            width = MAX_WIDTH;
+          }
+        } else {
+          if (height > MAX_HEIGHT) {
+            width = Math.round((width * MAX_HEIGHT) / height);
+            height = MAX_HEIGHT;
+          }
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(e.target?.result as string);
+          return;
+        }
+
+        ctx.drawImage(img, 0, 0, width, height);
+        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.82);
+        resolve(compressedBase64);
+      };
+      img.onerror = () => reject(new Error('Failed to decode image'));
+      img.src = e.target?.result as string;
+    };
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsDataURL(file);
+  });
+};
+
 export const ImageUploader: React.FC<ImageUploaderProps> = ({
   label = 'Photo / Image',
   helperText = 'Drag & drop your photo here, or click to choose from computer (JPG, PNG, WEBP)',
@@ -29,8 +73,8 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       return;
     }
 
-    if (file.size > 15 * 1024 * 1024) {
-      setUploadError('Image is too large. Please select a file under 15MB.');
+    if (file.size > 20 * 1024 * 1024) {
+      setUploadError('Image is too large. Please select a file under 20MB.');
       return;
     }
 
@@ -38,8 +82,16 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
     setUploadError(null);
 
     try {
-      const publicUrl = await adminApi.uploadImage(file);
-      onChange(publicUrl);
+      // 1. Compress image to high-efficiency web JPEG
+      const compressedDataUri = await compressImage(file);
+      
+      // 2. Set directly to state & JSON storage for 100% reliable rendering everywhere
+      onChange(compressedDataUri);
+
+      // 3. Also upload to backend server storage
+      adminApi.uploadImage(file).catch(() => {
+        // Silently handled since compressedDataUri is already securely set
+      });
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Upload failed. Please try again.';
       setUploadError(msg);

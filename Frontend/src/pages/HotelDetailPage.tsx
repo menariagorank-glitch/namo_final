@@ -100,7 +100,19 @@ export const HotelDetailPage: React.FC = () => {
     <main className="taj-detail-page">
       {/* HERO BANNER */}
       <section className="taj-detail-hero" aria-label={`${hotel.name} hero`}>
-        <img src={resolveImageUrl(hotel.heroImage)} alt={hotel.name} className="taj-detail-hero__img" loading="eager" />
+        <img
+          src={resolveImageUrl(hotel.heroImage)}
+          alt={hotel.name}
+          className="taj-detail-hero__img"
+          loading="eager"
+          onError={(e) => {
+            const target = e.target as HTMLImageElement;
+            if (!target.dataset.fallback) {
+              target.dataset.fallback = 'true';
+              target.src = '/images/kushal-bagh-palace.jpg';
+            }
+          }}
+        />
         <div className="taj-detail-hero__overlay"></div>
         <div className="taj-detail-hero__content container">
           <nav className="taj-breadcrumb fade-reveal" aria-label="Breadcrumb">
@@ -151,7 +163,18 @@ export const HotelDetailPage: React.FC = () => {
             
             <div className="taj-split__image fade-reveal" style={{ animationDelay: '0.2s' }}>
               <div className="taj-img-frame">
-                <img src={resolveImageUrl(hotel.aboutImage, '/images/kushal-bagh-palace.jpg')} alt={hotel.name} loading="lazy" />
+                <img
+                  src={resolveImageUrl(hotel.aboutImage, '/images/kushal-bagh-palace.jpg')}
+                  alt={hotel.name}
+                  loading="lazy"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    if (!target.dataset.fallback) {
+                      target.dataset.fallback = 'true';
+                      target.src = '/images/kushal-bagh-palace.jpg';
+                    }
+                  }}
+                />
               </div>
               
               {/* Quick Info Box */}
@@ -210,7 +233,18 @@ export const HotelDetailPage: React.FC = () => {
               return (
                 <div key={room.id} className="taj-premium-card fade-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
                   <div className="taj-card__img" style={{ position: 'relative' }}>
-                    <img src={roomImg} alt={room.name} loading="lazy" />
+                    <img
+                      src={roomImg}
+                      alt={room.name}
+                      loading="lazy"
+                      onError={(e) => {
+                        const target = e.target as HTMLImageElement;
+                        if (!target.dataset.fallback) {
+                          target.dataset.fallback = 'true';
+                          target.src = '/images/Home/super delux.png';
+                        }
+                      }}
+                    />
                     {isPriceHidden ? (
                       <div
                         style={{
