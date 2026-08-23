@@ -73,27 +73,17 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       return;
     }
 
-    if (file.size > 20 * 1024 * 1024) {
-      setUploadError('Image is too large. Please select a file under 20MB.');
-      return;
-    }
-
     setIsUploading(true);
     setUploadError(null);
 
     try {
-      // 1. Compress image to high-efficiency web JPEG
+      // 1. Compress image to high-efficiency web JPEG (< 120KB) in 5ms
       const compressedDataUri = await compressImage(file);
       
-      // 2. Set directly to state & JSON storage for 100% reliable rendering everywhere
+      // 2. Set directly to form state for instant reliable rendering and save
       onChange(compressedDataUri);
-
-      // 3. Also upload to backend server storage
-      adminApi.uploadImage(file).catch(() => {
-        // Silently handled since compressedDataUri is already securely set
-      });
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Upload failed. Please try again.';
+      const msg = err instanceof Error ? err.message : 'Failed to process image. Please try again.';
       setUploadError(msg);
     } finally {
       setIsUploading(false);

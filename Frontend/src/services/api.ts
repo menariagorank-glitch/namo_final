@@ -28,7 +28,7 @@ async function safeFetch<T>(
     const baseUrl = getApiBaseUrl();
     const url = `${baseUrl}/${endpoint.replace(/^\//, '')}`;
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 4000);
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
 
     const response = await fetch(url, {
       headers: {
