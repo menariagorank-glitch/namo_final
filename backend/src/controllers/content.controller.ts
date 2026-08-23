@@ -342,7 +342,10 @@ export class ContentController {
         .replace(/[^a-z0-9]+/g, '-');
       const uniqueFilename = `${Date.now()}-${safeBaseName}.${ext}`;
 
-      const frontendImagesPath = path.resolve(process.cwd(), '../Frontend/public/images');
+      let frontendImagesPath = path.resolve(process.cwd(), '../Frontend/public/images');
+      if (!fs.existsSync(frontendImagesPath)) {
+        frontendImagesPath = path.resolve(process.cwd(), 'public/images');
+      }
       const uploadsDir = path.join(frontendImagesPath, 'uploads');
       if (!fs.existsSync(uploadsDir)) {
         fs.mkdirSync(uploadsDir, { recursive: true });

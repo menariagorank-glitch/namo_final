@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { HOTELS_DATA } from '../data/hotels';
 import { useHotelData } from '../context/HotelDataContext';
 import { Hotel } from '../types/hotel';
+import { resolveImageUrl } from '../utils/imageUrl';
 
 const getImage = (hotel: Hotel) =>
-  hotel.slug === 'pushkar-dhani' ? hotel.aboutImage : hotel.heroImage;
+  resolveImageUrl(hotel.slug === 'pushkar-dhani' ? hotel.aboutImage : hotel.heroImage);
 
 export const PropertiesCarousel: React.FC = () => {
   const { hotels: dynamicHotels } = useHotelData();

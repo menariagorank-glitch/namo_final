@@ -6,6 +6,7 @@ import { ContactForm } from '../components/ContactForm';
 import { GalleryLightbox } from '../components/GalleryLightbox';
 import { GalleryCarousel } from '../components/GalleryCarousel';
 import { useHotelData } from '../context/HotelDataContext';
+import { resolveImageUrl } from '../utils/imageUrl';
 import {
   EXPERIENCES_DATA,
   DESTINATIONS_DATA,
@@ -138,10 +139,10 @@ export const HomePage: React.FC = () => {
             </div>
             <figure className="taj-split__media fade-reveal fade-reveal--delay-1">
               <img
-                src={
-                  homepage.aboutImage ||
+                src={resolveImageUrl(
+                  homepage.aboutImage,
                   'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=80'
-                }
+                )}
                 alt="Palace corridor with royal arches"
               />
             </figure>

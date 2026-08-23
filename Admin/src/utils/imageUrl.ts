@@ -1,3 +1,19 @@
+import { LocalStoreManager } from '../services/storage';
+
+export const getBackendHost = (): string => {
+  const envUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined) || LocalStoreManager.getApiBaseUrl();
+  if (envUrl && typeof envUrl === 'string') {
+    try {
+      const parsed = new URL(envUrl);
+      return parsed.origin;
+    } catch {
+      const trimmed = envUrl.trim().replace(/\/+$/, '').replace(/\/api$/, '');
+      if (trimmed.startsWith('http')) return trimmed;
+    }
+  }
+  return 'http://localhost:5000';
+};
+
 /**
  * Helper to resolve project image paths into live absolute URLs
  * so the Admin panel renders the actual property photography instead of 404s.
@@ -17,14 +33,16 @@ export const resolveImageUrl = (url?: string): string => {
     return cleanUrl;
   }
 
+  const backendHost = getBackendHost();
+
   // If relative path like /images/...
   if (cleanUrl.startsWith('/images/')) {
-    return `http://localhost:5000${cleanUrl}`;
+    return `${backendHost}${cleanUrl}`;
   }
 
   if (cleanUrl.startsWith('/')) {
-    return `http://localhost:5000${cleanUrl}`;
+    return `${backendHost}${cleanUrl}`;
   }
 
-  return `http://localhost:5000/images/${cleanUrl}`;
+  return `${backendHost}/images/${cleanUrl}`;
 };

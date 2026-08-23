@@ -7,6 +7,7 @@ import { GalleryCarousel } from '../components/GalleryCarousel';
 import { ContactForm } from '../components/ContactForm';
 import { useScrollReveal } from '../components/ScrollReveal';
 import { useHotelData } from '../context/HotelDataContext';
+import { resolveImageUrl } from '../utils/imageUrl';
 import { api } from '../services/api';
 
 export const HotelDetailPage: React.FC = () => {
@@ -99,7 +100,7 @@ export const HotelDetailPage: React.FC = () => {
     <main className="taj-detail-page">
       {/* HERO BANNER */}
       <section className="taj-detail-hero" aria-label={`${hotel.name} hero`}>
-        <img src={hotel.heroImage} alt={hotel.name} className="taj-detail-hero__img" loading="eager" />
+        <img src={resolveImageUrl(hotel.heroImage)} alt={hotel.name} className="taj-detail-hero__img" loading="eager" />
         <div className="taj-detail-hero__overlay"></div>
         <div className="taj-detail-hero__content container">
           <nav className="taj-breadcrumb fade-reveal" aria-label="Breadcrumb">
@@ -150,7 +151,7 @@ export const HotelDetailPage: React.FC = () => {
             
             <div className="taj-split__image fade-reveal" style={{ animationDelay: '0.2s' }}>
               <div className="taj-img-frame">
-                <img src={hotel.aboutImage} alt={hotel.name} loading="lazy" />
+                <img src={resolveImageUrl(hotel.aboutImage, '/images/kushal-bagh-palace.jpg')} alt={hotel.name} loading="lazy" />
               </div>
               
               {/* Quick Info Box */}
@@ -174,7 +175,7 @@ export const HotelDetailPage: React.FC = () => {
       {/* IMMERSIVE IMAGE SEPARATOR */}
       <section className="taj-detail-hero" style={{ height: '45vh', minHeight: '320px' }}>
         <img
-          src={hotel.rooms[0]?.image || (hotel.rooms[0]?.images && hotel.rooms[0].images[0]) || hotel.heroImage}
+          src={resolveImageUrl(hotel.rooms[0]?.image || (hotel.rooms[0]?.images && hotel.rooms[0].images[0]) || hotel.heroImage)}
           className="taj-detail-hero__img"
           style={{ filter: 'brightness(0.5)' }}
           loading="lazy"
@@ -200,7 +201,8 @@ export const HotelDetailPage: React.FC = () => {
           <div className="taj-grid taj-grid--3">
             {hotel.rooms.map((room, idx) => {
               const tags = room.tags || room.amenities || [];
-              const roomImg = room.image || (room.images && room.images[0]) || '/images/Home/super delux.png';
+              const rawImg = room.image || (room.images && room.images[0]) || '/images/Home/super delux.png';
+              const roomImg = resolveImageUrl(rawImg, '/images/Home/super delux.png');
 
               const isPriceHidden = settings?.hideRoomPrices || hotel?.hideRoomPrices || room.hidePrice || !room.price;
               const priceLabel = settings?.priceOnRequestText || 'Tariff on Request';
@@ -328,7 +330,7 @@ export const HotelDetailPage: React.FC = () => {
             </div>
             <div className="fade-reveal">
               <GalleryCarousel
-                images={hotel.gallery.map(g => ({ url: g.url, alt: g.alt }))}
+                images={hotel.gallery.map(g => ({ url: resolveImageUrl(g.url), alt: g.alt }))}
                 onImageClick={openLightbox}
               />
             </div>
