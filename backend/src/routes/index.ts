@@ -1,5 +1,7 @@
 import { Router, Request, Response } from 'express';
 import enquiryRoutes from './enquiry.routes.js';
+import contentRoutes from './content.routes.js';
+import adminRoutes from './admin.routes.js';
 import { isWhatsAppConfigured } from '../config/env.js';
 
 const router = Router();
@@ -24,6 +26,12 @@ router.get('/health', (_req: Request, res: Response) => {
 // Enquiry Endpoints
 router.use('/enquiry', enquiryRoutes);
 router.use('/enquiries', enquiryRoutes);
+
+// Public Content Endpoints (Rooms, Packages, Gallery, Settings, Homepage, Hotels)
+router.use('/', contentRoutes);
+
+// Protected Admin Endpoints
+router.use('/admin', adminRoutes);
 
 export default router;
 

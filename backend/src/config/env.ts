@@ -2,8 +2,13 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { z } from 'zod';
 
+const isTestEnv = process.env.NODE_ENV === 'test' || process.env.VITEST === 'true';
+
 // Load .env file from backend root directory
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+if (isTestEnv) {
+  process.env.NODE_ENV = 'test';
+}
 
 const envSchema = z.object({
   PORT: z.string().transform(Number).default('5000'),
@@ -23,6 +28,9 @@ const envSchema = z.object({
   WHATSAPP_DELIVERY_CONFIG: z.string().optional().default(''),
   // CallMeBot Integration
   CALLMEBOT_API_KEY: z.string().optional().default(''),
+
+  // Admin API Secret / Key for protected admin endpoints
+  ADMIN_API_KEY: z.string().optional().default(''),
 });
 
 const parseEnv = () => {
@@ -47,5 +55,9 @@ export const getWhatsAppDestinationNumber = (): string => {
 export const isWhatsAppConfigured = (): boolean => {
   const destNumber = getWhatsAppDestinationNumber();
   return Boolean(destNumber !== '');
+};
+
+export const isAdminKeyConfigured = (): boolean => {
+  return Boolean(env.ADMIN_API_KEY && env.ADMIN_API_KEY.trim() !== '');
 };
 

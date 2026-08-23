@@ -7,6 +7,7 @@ import './styles/luxury.css';
 import './styles/cinematic.css';
 import './styles/taj.css';
 
+import { HotelDataProvider }    from './context/HotelDataContext';
 import { Navbar }             from './components/Navbar';
 import { Footer }             from './components/Footer';
 import { BackToTop }          from './components/BackToTop';
@@ -25,9 +26,9 @@ const AppContent: React.FC = () => {
       <ScrollProgressBar />
       <Navbar />
       <Routes>
-        <Route path="/"                    element={<HomePage />} />
-        <Route path="/hotels/:slug"        element={<HotelDetailPage />} />
-        <Route path="*"                    element={<NotFoundPage />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/hotels/:slug" element={<HotelDetailPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
       <BackToTop />
@@ -35,10 +36,11 @@ const AppContent: React.FC = () => {
   );
 };
 
-
 export const App: React.FC = () => (
   <Router>
-    <AppContent />
+    <HotelDataProvider>
+      <AppContent />
+    </HotelDataProvider>
   </Router>
 );
 

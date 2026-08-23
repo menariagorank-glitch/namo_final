@@ -1,22 +1,27 @@
-import React, { useState, useCallback, useRef, useEffect } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { HOTELS_DATA } from '../data/hotels';
-
-type Hotel = typeof HOTELS_DATA[number];
+import { useHotelData } from '../context/HotelDataContext';
+import { Hotel } from '../types/hotel';
 
 const getImage = (hotel: Hotel) =>
   hotel.slug === 'pushkar-dhani' ? hotel.aboutImage : hotel.heroImage;
 
 export const PropertiesCarousel: React.FC = () => {
+  const { hotels: dynamicHotels } = useHotelData();
+  const hotels = dynamicHotels && dynamicHotels.length > 0 ? dynamicHotels : HOTELS_DATA;
+
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState<'next' | 'prev'>('next');
   const [animating, setAnimating] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const total = HOTELS_DATA.length;
+  const total = hotels.length;
+
+  const safeActive = active < total ? active : 0;
 
   const navigate = useCallback((dir: 'next' | 'prev') => {
-    if (animating) return;
+    if (animating || total === 0) return;
     setDirection(dir);
     setAnimating(true);
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -29,21 +34,23 @@ export const PropertiesCarousel: React.FC = () => {
   }, [animating, total]);
 
   const goTo = useCallback((index: number) => {
-    if (index === active || animating) return;
-    setDirection(index > active ? 'next' : 'prev');
+    if (index === safeActive || animating || index >= total) return;
+    setDirection(index > safeActive ? 'next' : 'prev');
     setAnimating(true);
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => {
       setActive(index);
       setAnimating(false);
     }, 420);
-  }, [active, animating]);
+  }, [safeActive, animating, total]);
 
-  const hotel = HOTELS_DATA[active];
-  const prevIdx = (active - 1 + total) % total;
-  const nextIdx = (active + 1) % total;
-  const prevHotel = HOTELS_DATA[prevIdx];
-  const nextHotel = HOTELS_DATA[nextIdx];
+  if (total === 0) return null;
+
+  const hotel = hotels[safeActive] || hotels[0];
+  const prevIdx = (safeActive - 1 + total) % total;
+  const nextIdx = (safeActive + 1) % total;
+  const prevHotel = hotels[prevIdx] || hotel;
+  const nextHotel = hotels[nextIdx] || hotel;
 
   return (
     <section
@@ -142,13 +149,13 @@ export const PropertiesCarousel: React.FC = () => {
 
       {/* Dot navigation */}
       <div className="prop-carousel__dots" role="tablist" aria-label="Select property">
-        {HOTELS_DATA.map((h, idx) => (
+        {hotels.map((h, idx) => (
           <button
             key={h.slug}
-            className={`prop-carousel__dot${idx === active ? ' prop-carousel__dot--active' : ''}`}
+            className={`prop-carousel__dot${idx === safeActive ? ' prop-carousel__dot--active' : ''}`}
             role="tab"
             aria-label={h.name}
-            aria-selected={idx === active}
+            aria-selected={idx === safeActive}
             onClick={() => goTo(idx)}
             id={`prop-dot-${idx}`}
           />

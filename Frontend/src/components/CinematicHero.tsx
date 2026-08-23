@@ -1,6 +1,8 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
+import { useHotelData } from '../context/HotelDataContext';
+import { HeroSlide } from '../types/hotel';
 
-const SLIDES = [
+const DEFAULT_SLIDES: HeroSlide[] = [
   {
     id: 0,
     image: '/images/kushal-bagh-palace.jpg',
@@ -24,13 +26,20 @@ const SLIDES = [
   },
 ];
 
-const INTERVAL_MS = 2000;
+const INTERVAL_MS = 3000;
 
 export const CinematicHero: React.FC = () => {
+  const { homepage, settings } = useHotelData();
+  const slides = homepage.heroSlides && homepage.heroSlides.length > 0 ? homepage.heroSlides : DEFAULT_SLIDES;
+
   const [current, setCurrent] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [fading, setFading] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // Safe bounds check
+  const activeIndex = current < slides.length ? current : 0;
+  const currentSlide = slides[activeIndex] || DEFAULT_SLIDES[0];
 
   const goTo = useCallback((index: number) => {
     if (index === current || fading) return;
@@ -41,8 +50,8 @@ export const CinematicHero: React.FC = () => {
   }, [current, fading]);
 
   const goNext = useCallback(() => {
-    goTo((current + 1) % SLIDES.length);
-  }, [current, goTo]);
+    goTo((current + 1) % slides.length);
+  }, [current, goTo, slides.length]);
 
   // Fast continuous auto-cycle
   useEffect(() => {
@@ -56,19 +65,19 @@ export const CinematicHero: React.FC = () => {
     <section
       className="taj-hero"
       id="home"
-      aria-label="NAMO Hotel & Travel"
+      aria-label={settings.hotelName || "NAMO Hotel & Travel"}
     >
       {/* Slides */}
       <div className="taj-hero__slides">
-        {SLIDES.map((slide, idx) => (
+        {slides.map((slide, idx) => (
           <div
             key={slide.id}
             className={[
               'taj-hero__slide',
-              idx === current ? 'taj-hero__slide--active' : '',
+              idx === activeIndex ? 'taj-hero__slide--active' : '',
               idx === prev ? 'taj-hero__slide--prev' : '',
             ].join(' ')}
-            aria-hidden={idx !== current}
+            aria-hidden={idx !== activeIndex}
           >
             <img
               src={slide.image}
@@ -86,22 +95,22 @@ export const CinematicHero: React.FC = () => {
 
       {/* Bottom-left property label (Taj style) */}
       <div className="taj-hero__label" aria-live="polite">
-        <span className="taj-hero__label-name">{SLIDES[current].location}</span>
+        <span className="taj-hero__label-name">{currentSlide.location}</span>
         <span className="taj-hero__label-loc">
           <i className="fa-solid fa-location-dot" />
-          {SLIDES[current].sub}
+          {currentSlide.sub}
         </span>
       </div>
 
       {/* Navigation dots — bottom center */}
       <nav className="taj-hero__dots" role="tablist" aria-label="Property slides">
-        {SLIDES.map((slide, idx) => (
+        {slides.map((slide, idx) => (
           <button
             key={slide.id}
-            className={`taj-hero__dot${idx === current ? ' taj-hero__dot--active' : ''}`}
+            className={`taj-hero__dot${idx === activeIndex ? ' taj-hero__dot--active' : ''}`}
             role="tab"
             aria-label={`View ${slide.location}`}
-            aria-selected={idx === current}
+            aria-selected={idx === activeIndex}
             onClick={() => goTo(idx)}
           />
         ))}

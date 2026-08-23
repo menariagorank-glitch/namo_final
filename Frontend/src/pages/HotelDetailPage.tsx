@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { HOTELS_DATA } from '../data/hotels';
 import { Hotel } from '../types/hotel';
@@ -6,9 +6,12 @@ import { GalleryLightbox } from '../components/GalleryLightbox';
 import { GalleryCarousel } from '../components/GalleryCarousel';
 import { ContactForm } from '../components/ContactForm';
 import { useScrollReveal } from '../components/ScrollReveal';
+import { useHotelData } from '../context/HotelDataContext';
+import { api } from '../services/api';
 
 export const HotelDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { settings } = useHotelData();
   const [hotel, setHotel] = useState<Hotel | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -21,25 +24,39 @@ export const HotelDetailPage: React.FC = () => {
 
   useScrollReveal([loading]);
 
-  useEffect(() => {
+  const loadHotel = useCallback(async () => {
+    if (!slug) return;
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     setLoading(true);
     setError(null);
 
-    const foundHotel = HOTELS_DATA.find((h) => h.slug === slug);
-
-    // Simulate brief state transition for smooth rendering
-    const timer = setTimeout(() => {
-      if (foundHotel) {
-        setHotel(foundHotel);
+    try {
+      const result = await api.getHotelBySlug(slug);
+      if (result.data) {
+        setHotel(result.data);
       } else {
-        setError(`Hotel property '${slug}' not found.`);
+        const fallback = HOTELS_DATA.find((h) => h.slug === slug);
+        if (fallback) {
+          setHotel(fallback);
+        } else {
+          setError(`Hotel property '${slug}' not found.`);
+        }
       }
+    } catch {
+      const fallback = HOTELS_DATA.find((h) => h.slug === slug);
+      if (fallback) {
+        setHotel(fallback);
+      } else {
+        setError(`Unable to load property '${slug}'. Please try again.`);
+      }
+    } finally {
       setLoading(false);
-    }, 150);
-
-    return () => clearTimeout(timer);
+    }
   }, [slug]);
+
+  useEffect(() => {
+    loadHotel();
+  }, [loadHotel]);
 
   const openLightbox = (src: string, alt: string) => {
     setLightboxState({ isOpen: true, src, alt });
@@ -66,7 +83,14 @@ export const HotelDetailPage: React.FC = () => {
         <i className="fa-solid fa-hotel" style={{ fontSize: '3rem', color: 'var(--color-gold)', marginBottom: '1.5rem' }}></i>
         <h1 style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, marginBottom: '1rem', color: 'var(--color-text)' }}>Property Not Found</h1>
         <p style={{ maxWidth: '500px', marginBottom: '2rem', color: 'var(--color-text-muted)' }}>{error || "The requested property page does not exist."}</p>
-        <Link to="/" className="taj-btn taj-btn--outline">Return to Home</Link>
+        <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+          <button onClick={loadHotel} className="taj-btn taj-btn--outline">
+            Retry
+          </button>
+          <Link to="/" className="taj-btn taj-btn--gold">
+            Return to Home
+          </Link>
+        </div>
       </div>
     );
   }
@@ -78,11 +102,10 @@ export const HotelDetailPage: React.FC = () => {
         <img src={hotel.heroImage} alt={hotel.name} className="taj-detail-hero__img" loading="eager" />
         <div className="taj-detail-hero__overlay"></div>
         <div className="taj-detail-hero__content container">
-          
           <nav className="taj-breadcrumb fade-reveal" aria-label="Breadcrumb">
             <Link to="/" className="taj-breadcrumb__item">Home</Link>
             <span className="taj-breadcrumb__sep"><i className="fa-solid fa-chevron-right"></i></span>
-            <Link to="/#our-locations" className="taj-breadcrumb__item">Destinations</Link>
+            <Link to="/#hotels" className="taj-breadcrumb__item">Destinations</Link>
             <span className="taj-breadcrumb__sep"><i className="fa-solid fa-chevron-right"></i></span>
             <span className="taj-breadcrumb__item taj-breadcrumb__item--current">{hotel.name}</span>
           </nav>
@@ -150,12 +173,18 @@ export const HotelDetailPage: React.FC = () => {
 
       {/* IMMERSIVE IMAGE SEPARATOR */}
       <section className="taj-detail-hero" style={{ height: '45vh', minHeight: '320px' }}>
-         <img src={hotel.rooms[0]?.image || hotel.heroImage} className="taj-detail-hero__img" style={{ filter: 'brightness(0.5)' }} loading="lazy" alt="Property ambiance" />
-         <div className="taj-detail-hero__content container" style={{ textAlign: 'center' }}>
-            <i className="fa-solid fa-crown" style={{ fontSize: '2.5rem', color: 'var(--color-gold)', marginBottom: '1rem' }}></i>
-            <h2 style={{ fontFamily: 'var(--font-heading)', color: '#fff', fontSize: 'clamp(2rem, 4vw, 3.2rem)', fontWeight: 300, letterSpacing: '0.02em' }}>Experience Unmatched Luxury</h2>
-            <div className="taj-rule taj-rule--center"></div>
-         </div>
+        <img
+          src={hotel.rooms[0]?.image || (hotel.rooms[0]?.images && hotel.rooms[0].images[0]) || hotel.heroImage}
+          className="taj-detail-hero__img"
+          style={{ filter: 'brightness(0.5)' }}
+          loading="lazy"
+          alt="Property ambiance"
+        />
+        <div className="taj-detail-hero__content container" style={{ textAlign: 'center' }}>
+          <i className="fa-solid fa-crown" style={{ fontSize: '2.5rem', color: 'var(--color-gold)', marginBottom: '1rem' }}></i>
+          <h2 style={{ fontFamily: 'var(--font-heading)', color: '#fff', fontSize: 'clamp(2rem, 4vw, 3.2rem)', fontWeight: 300, letterSpacing: '0.02em' }}>Experience Unmatched Luxury</h2>
+          <div className="taj-rule taj-rule--center"></div>
+        </div>
       </section>
 
       {/* ACCOMMODATION */}
@@ -169,28 +198,100 @@ export const HotelDetailPage: React.FC = () => {
           </div>
 
           <div className="taj-grid taj-grid--3">
-            {hotel.rooms.map((room, idx) => (
-              <div key={room.id} className="taj-premium-card fade-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
-                <div className="taj-card__img">
-                  <img src={room.image} alt={room.name} loading="lazy" />
-                </div>
-                <div className="taj-premium-card__inner">
-                  <h3 className="taj-card__title">{room.name}</h3>
-                  <div className="taj-rule"></div>
-                  <p className="taj-card__desc">{room.description}</p>
-                  
-                  <div className="taj-card__amenities">
-                    {room.tags.map((tag, tIdx) => (
-                      <span key={tIdx} className="taj-room-tag">{tag}</span>
-                    ))}
+            {hotel.rooms.map((room, idx) => {
+              const tags = room.tags || room.amenities || [];
+              const roomImg = room.image || (room.images && room.images[0]) || '/images/Home/super delux.png';
+
+              const isPriceHidden = settings?.hideRoomPrices || hotel?.hideRoomPrices || room.hidePrice || !room.price;
+              const priceLabel = settings?.priceOnRequestText || 'Tariff on Request';
+
+              return (
+                <div key={room.id} className="taj-premium-card fade-reveal" style={{ animationDelay: `${idx * 0.1}s` }}>
+                  <div className="taj-card__img" style={{ position: 'relative' }}>
+                    <img src={roomImg} alt={room.name} loading="lazy" />
+                    {isPriceHidden ? (
+                      <div
+                        style={{
+                          position: 'absolute',
+                          bottom: '12px',
+                          right: '12px',
+                          background: 'rgba(15, 23, 42, 0.88)',
+                          backdropFilter: 'blur(8px)',
+                          border: '1px solid rgba(212, 175, 55, 0.5)',
+                          padding: '5px 12px',
+                          borderRadius: '4px',
+                          color: '#fff',
+                          fontSize: '0.825rem',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+                        }}
+                      >
+                        <i className="fa-solid fa-crown" style={{ color: 'var(--color-gold)', fontSize: '0.75rem' }}></i>
+                        <strong style={{ color: 'var(--color-gold)', fontSize: '0.85rem', fontWeight: 600, letterSpacing: '0.02em' }}>
+                          {priceLabel}
+                        </strong>
+                      </div>
+                    ) : (
+                      <div
+                        style={{
+                          position: 'absolute',
+                          bottom: '12px',
+                          right: '12px',
+                          background: 'rgba(15, 23, 42, 0.85)',
+                          backdropFilter: 'blur(8px)',
+                          border: '1px solid rgba(212, 175, 55, 0.4)',
+                          padding: '4px 10px',
+                          borderRadius: '4px',
+                          color: '#fff',
+                          fontSize: '0.85rem',
+                          display: 'flex',
+                          alignItems: 'baseline',
+                          gap: '6px',
+                        }}
+                      >
+                        {room.originalPrice && (
+                          <span style={{ textDecoration: 'line-through', opacity: 0.6, fontSize: '0.75rem' }}>
+                            ₹{room.originalPrice.toLocaleString('en-IN')}
+                          </span>
+                        )}
+                        <strong style={{ color: 'var(--color-gold)', fontSize: '1rem', fontWeight: 600 }}>
+                          ₹{room.price?.toLocaleString('en-IN')}
+                        </strong>
+                        <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>/ night</span>
+                      </div>
+                    )}
                   </div>
-                  
-                  <a href="#hotel-contact" className="taj-btn taj-btn--outline" style={{ width: '100%', marginTop: '1.5rem', textAlign: 'center' }}>
-                    Enquire Now
-                  </a>
+                  <div className="taj-premium-card__inner">
+                    <h3 className="taj-card__title">{room.name}</h3>
+                    <div className="taj-rule"></div>
+                    <p className="taj-card__desc">{room.description}</p>
+                    
+                    {(room.bedType || room.size) && (
+                      <div style={{ display: 'flex', gap: '12px', fontSize: '0.8rem', color: 'var(--color-text-muted)', marginBottom: '0.8rem' }}>
+                        {room.bedType && (
+                          <span><i className="fa-solid fa-bed" style={{ color: 'var(--color-gold)', marginRight: '4px' }}></i>{room.bedType}</span>
+                        )}
+                        {room.size && (
+                          <span><i className="fa-solid fa-maximize" style={{ color: 'var(--color-gold)', marginRight: '4px' }}></i>{room.size}</span>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="taj-card__amenities">
+                      {tags.map((tag, tIdx) => (
+                        <span key={tIdx} className="taj-room-tag">{tag}</span>
+                      ))}
+                    </div>
+                    
+                    <a href="#hotel-contact" className="taj-btn taj-btn--outline" style={{ width: '100%', marginTop: '1.5rem', textAlign: 'center' }}>
+                      Enquire Now
+                    </a>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -248,7 +349,7 @@ export const HotelDetailPage: React.FC = () => {
                 <p style={{ fontSize: '1.1rem', marginBottom: '2rem' }}>{hotel.address}</p>
                 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
-                  <a href={`tel:${hotel.phone}`} className="taj-contact-link">
+                  <a href={`tel:${hotel.phone.replace(/\s+/g, '')}`} className="taj-contact-link">
                     <i className="fa-solid fa-phone"></i> {hotel.phone}
                   </a>
                   <a href={`mailto:${hotel.email}`} className="taj-contact-link">

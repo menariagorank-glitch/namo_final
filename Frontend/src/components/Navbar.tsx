@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { HOTELS_DATA } from '../data/hotels';
+import { useHotelData } from '../context/HotelDataContext';
 
 export const Navbar: React.FC = () => {
+  const { hotels: dynamicHotels, settings } = useHotelData();
+  const hotels = dynamicHotels && dynamicHotels.length > 0 ? dynamicHotels : HOTELS_DATA;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const location = useLocation();
@@ -129,7 +132,7 @@ export const Navbar: React.FC = () => {
                     </span>
                   </div>
                   <div className="nav__dropdown-inner">
-                    {HOTELS_DATA.map((hotel) => (
+                    {hotels.map((hotel) => (
                       <Link
                         key={hotel.slug}
                         to={`/hotels/${hotel.slug}`}
@@ -273,7 +276,7 @@ export const Navbar: React.FC = () => {
 
           <div className="nav__mobile-hotels">
             <span className="nav__mobile-sublabel">Our Properties</span>
-            {HOTELS_DATA.map((hotel) => (
+            {hotels.map((hotel) => (
               <Link
                 key={hotel.slug}
                 to={`/hotels/${hotel.slug}`}
@@ -321,9 +324,9 @@ export const Navbar: React.FC = () => {
             Book a Stay
           </a>
           <div className="nav__mobile-contact">
-            <a href="tel:+918690278979" className="nav__mobile-phone">
+            <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} className="nav__mobile-phone">
               <i className="fa-solid fa-phone" />
-              +91 86902 78979
+              {settings.phone}
             </a>
           </div>
         </div>

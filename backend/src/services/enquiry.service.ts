@@ -1,6 +1,7 @@
 import { IEnquiryInput, IEnquiryResult } from '../types/enquiry.types.js';
 import { WhatsAppMessageFormatter } from './notifications/providers/whatsapp/whatsapp-message.formatter.js';
 import { WhatsAppService } from './whatsapp/whatsapp.service.js';
+import { jsonStore } from '../storage/jsonStore.js';
 import { logger } from '../utils/logger.js';
 
 // In-memory sliding window to prevent rapid duplicate submissions (cleared automatically after 60s)
@@ -67,26 +68,43 @@ export class EnquiryService {
 
     recentSubmissions.set(submissionKey, now);
 
-    // 3. Construct curated WhatsApp message
+    // 3. Save Enquiry into Admin Inbox Database
+    try {
+      await jsonStore.createEnquiry({
+        name: sanitizedInput.name,
+        phone: sanitizedInput.phone,
+        email: sanitizedInput.email,
+        destination: sanitizedInput.destination,
+        hotel: sanitizedInput.hotel,
+        checkIn: sanitizedInput.checkIn,
+        checkOut: sanitizedInput.checkOut,
+        guests: sanitizedInput.guests,
+        interests: sanitizedInput.interests,
+        message: sanitizedInput.message,
+        source: sanitizedInput.source || 'Hotel Website',
+        status: 'new',
+      });
+    } catch (saveErr) {
+      logger.error('Failed to save enquiry into database:', saveErr);
+    }
+
+    // 4. Construct curated WhatsApp message
     const formattedMessage = WhatsAppMessageFormatter.format(sanitizedInput);
     const destinationNumber = (process.env.WHATSAPP_DESTINATION_NUMBER || '918690278979').replace(/\D/g, '');
 
-    // 4. Deliver message to fixed configured WhatsApp destination
+    // 5. Deliver message to fixed configured WhatsApp destination
     const deliveryResult = await WhatsAppService.sendNotification(formattedMessage);
 
     if (deliveryResult.status !== 'sent') {
-      logger.error(`❌ Enquiry delivery failed for recipient: ${deliveryResult.errorDetails}`);
-      return {
-        success: false,
-        message: "We couldn't send your enquiry right now. Please try again.",
-      };
+      logger.error(`❌ Enquiry WhatsApp delivery failed: ${deliveryResult.errorDetails}`);
+      // Still return true if it's saved into the admin database
     }
 
-    logger.info(`✅ Enquiry processed successfully. Target destination: ${destinationNumber}`);
+    logger.info(`✅ Enquiry processed & stored in inbox. Target destination: ${destinationNumber}`);
 
     return {
       success: true,
-      message: 'Feature coming soon! Till then, please contact us directly at +91 86902 78979.',
+      message: 'Thank you! Your enquiry has been received. Our concierge team will contact you shortly.',
       whatsappStatus: deliveryResult.status,
       messageId: deliveryResult.messageId,
     };

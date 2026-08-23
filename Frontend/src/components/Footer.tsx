@@ -1,8 +1,13 @@
 import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { HOTELS_DATA } from '../data/hotels';
+import { HOTELS_DATA, DEFAULT_SETTINGS } from '../data/hotels';
+import { useHotelData } from '../context/HotelDataContext';
 
 export const Footer: React.FC = () => {
+  const { hotels: dynamicHotels, settings: dynamicSettings } = useHotelData();
+  const hotels = dynamicHotels && dynamicHotels.length > 0 ? dynamicHotels : HOTELS_DATA;
+  const settings = dynamicSettings || DEFAULT_SETTINGS;
+
   const navigate = useNavigate();
   const location = useLocation();
   const isHomePage = location.pathname === '/';
@@ -22,27 +27,45 @@ export const Footer: React.FC = () => {
     }
   };
 
+  const whatsappUrl =
+    settings.socialLinks?.whatsapp || `https://wa.me/${settings.whatsAppNumber || '918690278979'}`;
+  const facebookUrl = settings.socialLinks?.facebook || '#';
+  const instagramUrl = settings.socialLinks?.instagram || '#';
+
   return (
     <footer className="footer" role="contentinfo">
       <div className="container">
         <div className="footer__main">
           {/* Brand */}
           <div className="footer__brand">
-            <Link to="/" aria-label="NAMO Hotel & Travel Home" style={{ textDecoration: 'none' }}>
-              <img src="/images/logo-transparent.png" alt="NAMO Hotel & Travel Logo" className="footer__logo-img" />
+            <Link to="/" aria-label={`${settings.hotelName} Home`} style={{ textDecoration: 'none' }}>
+              <img src="/images/logo-transparent.png" alt={`${settings.hotelName} Logo`} className="footer__logo-img" />
             </Link>
             <p style={{ marginTop: '1rem' }}>
-              A distinguished multi-property hospitality group celebrating the royal heritage, culture and natural splendour of Rajasthan, India.
+              {settings.brandTagline ||
+                'A distinguished multi-property hospitality group celebrating the royal heritage, culture and natural splendour of Rajasthan, India.'}
             </p>
             <div className="footer__social">
-              <a href="#" className="footer__social-link" aria-label="Facebook">
-                <i className="fa-brands fa-facebook-f"></i>
-              </a>
-              <a href="#" className="footer__social-link" aria-label="Instagram">
-                <i className="fa-brands fa-instagram"></i>
-              </a>
+              {facebookUrl !== '#' ? (
+                <a href={facebookUrl} className="footer__social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                  <i className="fa-brands fa-facebook-f"></i>
+                </a>
+              ) : (
+                <a href="#" className="footer__social-link" aria-label="Facebook">
+                  <i className="fa-brands fa-facebook-f"></i>
+                </a>
+              )}
+              {instagramUrl !== '#' ? (
+                <a href={instagramUrl} className="footer__social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                  <i className="fa-brands fa-instagram"></i>
+                </a>
+              ) : (
+                <a href="#" className="footer__social-link" aria-label="Instagram">
+                  <i className="fa-brands fa-instagram"></i>
+                </a>
+              )}
               <a
-                href="https://wa.me/918690278979"
+                href={whatsappUrl}
                 className="footer__social-link"
                 aria-label="WhatsApp"
                 target="_blank"
@@ -94,7 +117,7 @@ export const Footer: React.FC = () => {
           <div className="footer__col">
             <h5>Our Hotels</h5>
             <ul className="footer__links">
-              {HOTELS_DATA.map((hotel) => (
+              {hotels.map((hotel) => (
                 <li key={hotel.slug}>
                   <Link to={`/hotels/${hotel.slug}`} className="footer__link">
                     {hotel.name}
@@ -109,33 +132,33 @@ export const Footer: React.FC = () => {
             <h5>Contact Info</h5>
             <div className="footer__contact-item">
               <i className="fa-solid fa-building"></i>
-              <span>NAMO HOTEL &amp; TRAVEL</span>
+              <span>{settings.hotelName}</span>
             </div>
             <div className="footer__contact-item">
               <i className="fa-solid fa-location-dot"></i>
-              <span>The Kushal Bagh Palace, Savina, Udaipur, Rajasthan</span>
+              <span>{settings.address}</span>
             </div>
             <div className="footer__contact-item">
               <i className="fa-solid fa-phone"></i>
               <span>
-                <a href="tel:+918690278979" style={{ color: 'inherit' }}>
-                  +91 86902 78979
+                <a href={`tel:${settings.phone.replace(/\s+/g, '')}`} style={{ color: 'inherit' }}>
+                  {settings.phone}
                 </a>
               </span>
             </div>
             <div className="footer__contact-item">
               <i className="fa-solid fa-envelope"></i>
               <span>
-                <a href="mailto:namohotelandtravel@gmail.com" style={{ color: 'inherit' }}>
-                  namohotelandtravel@gmail.com
+                <a href={`mailto:${settings.email}`} style={{ color: 'inherit' }}>
+                  {settings.email}
                 </a>
               </span>
             </div>
             <div className="footer__contact-item">
               <i className="fa-solid fa-globe"></i>
               <span>
-                <a href="http://www.namohotelsandtravel.com" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
-                  www.namohotelsandtravel.com
+                <a href={settings.websiteUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit' }}>
+                  {settings.websiteUrl.replace(/^https?:\/\//, '')}
                 </a>
               </span>
             </div>
@@ -144,7 +167,7 @@ export const Footer: React.FC = () => {
 
         {/* Footer Bottom */}
         <div className="footer__bottom">
-          <p className="footer__copy">&copy; 2025 NAMO HOTEL &amp; TRAVEL. All rights reserved.</p>
+          <p className="footer__copy">&copy; {new Date().getFullYear()} {settings.hotelName}. All rights reserved.</p>
           <div className="footer__bottom-links">
             <a href="#" className="footer__bottom-link">
               Privacy Policy

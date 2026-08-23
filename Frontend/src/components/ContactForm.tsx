@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { HOTELS_DATA } from '../data/hotels';
+import { HOTELS_DATA, DEFAULT_SETTINGS } from '../data/hotels';
+import { useHotelData } from '../context/HotelDataContext';
 
 interface ContactFormProps {
   defaultProperty?: string;
@@ -10,6 +11,10 @@ export const ContactForm: React.FC<ContactFormProps> = ({
   defaultProperty = '',
   isHotelForm = false,
 }) => {
+  const { hotels: dynamicHotels, settings: dynamicSettings } = useHotelData();
+  const hotels = dynamicHotels && dynamicHotels.length > 0 ? dynamicHotels : HOTELS_DATA;
+  const settings = dynamicSettings || DEFAULT_SETTINGS;
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -55,8 +60,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
     }
 
     try {
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/enquiry';
-      const res = await fetch(apiUrl, {
+      const baseApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+      const endpoint = baseApiUrl.endsWith('/enquiry')
+        ? baseApiUrl
+        : `${baseApiUrl.replace(/\/$/, '')}/enquiry`;
+
+      const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -73,7 +82,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
       if (res.ok && responseData.success !== false) {
         setStatus('success');
-        setSuccessMessage(responseData.message || 'Feature coming soon! Till then, please contact us directly at +91 86902 78979.');
+        setSuccessMessage(responseData.message || `Thank you! Your enquiry has been received. Our team will connect with you shortly.`);
         setFormData({
           name: '',
           phone: '',
@@ -85,16 +94,14 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           setStatus('idle');
         }, 8000);
       } else {
-
         setErrorMessage(responseData.message || 'Unable to submit enquiry. Please try again.');
         setStatus('error');
       }
     } catch {
-      setErrorMessage('Unable to connect to server. Please check your connection and try again.');
+      setErrorMessage(`Unable to connect to server. Please contact us directly at ${settings.phone}.`);
       setStatus('error');
     }
   };
-
 
   return (
     <form
@@ -120,12 +127,12 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       >
         <i className="fa-solid fa-circle-info" style={{ fontSize: '1.25rem', color: '#0c5460', flexShrink: 0 }}></i>
         <span>
-          <strong>Online enquiry feature coming soon!</strong> Till then, please contact us directly at{' '}
+          <strong>Online reservations &amp; instant booking:</strong> Submit your request below or call us directly at{' '}
           <a
-            href="tel:+918690278979"
+            href={`tel:${settings.phone.replace(/\s+/g, '')}`}
             style={{ color: '#0c5460', fontWeight: 'bold', textDecoration: 'underline' }}
           >
-            +91 86902 78979
+            {settings.phone}
           </a>.
         </span>
       </div>
@@ -165,7 +172,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           }}
         >
           <i className="fa-solid fa-circle-check" style={{ fontSize: '1.2rem', color: '#155724' }}></i>
-          <span>{successMessage || 'Feature coming soon! Till then, please contact us directly at +91 86902 78979.'}</span>
+          <span>{successMessage}</span>
         </div>
       )}
 
@@ -185,18 +192,19 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
       <div className="form-row">
         <div className="form-group">
-          <label htmlFor={isHotelForm ? 'hotel-phone' : 'contact-phone'}>Phone / WhatsApp *</label>
+          <label htmlFor={isHotelForm ? 'hotel-phone' : 'contact-phone'}>Phone Number *</label>
           <input
             type="tel"
             id={isHotelForm ? 'hotel-phone' : 'contact-phone'}
             name="phone"
-            placeholder="+91 XXXXX XXXXX"
+            placeholder="+91 98765 43210"
             value={formData.phone}
             onChange={handleChange}
             style={{ borderColor: invalidFields.phone ? '#c0392b' : undefined }}
             required
           />
         </div>
+
         <div className="form-group">
           <label htmlFor={isHotelForm ? 'hotel-email' : 'contact-email'}>Email Address *</label>
           <input
@@ -226,7 +234,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <option value="" disabled>
               -- Select Hotel / Resort / Camp --
             </option>
-            {HOTELS_DATA.map((h) => (
+            {hotels.map((h) => (
               <option key={h.slug} value={`${h.name}, ${h.city}`}>
                 {h.name}, {h.city}
               </option>
@@ -242,7 +250,8 @@ export const ContactForm: React.FC<ContactFormProps> = ({
         <textarea
           id={isHotelForm ? 'hotel-message' : 'contact-message'}
           name="message"
-          placeholder="Please share details about your travel dates, number of guests, or special requirements..."
+          rows={4}
+          placeholder="Please let us know your planned travel dates, number of guests, or special requirements..."
           value={formData.message}
           onChange={handleChange}
           style={{ borderColor: invalidFields.message ? '#c0392b' : undefined }}
@@ -252,23 +261,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({
 
       <button
         type="submit"
-        className="btn btn-gold btn-lg"
-        style={{
-          width: '100%',
-          justifyContent: 'center',
-          background: status === 'success' ? '#27ae60' : undefined,
-          borderColor: status === 'success' ? '#27ae60' : undefined,
-        }}
+        className="taj-btn taj-btn--gold"
+        style={{ width: '100%', justifyContent: 'center' }}
         disabled={status === 'loading'}
       >
         {status === 'loading' ? (
           <>
-            <i className="fa-solid fa-spinner fa-spin"></i> Sending...
+            <i className="fa-solid fa-spinner fa-spin" style={{ marginRight: '8px' }}></i>
+            Sending Request...
           </>
-        ) : status === 'success' ? (
-          'Enquiry Sent!'
         ) : (
-          'Send Enquiry'
+          'Send Reservation Enquiry'
         )}
       </button>
     </form>

@@ -2,7 +2,9 @@ import express, { Application } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
-import { env, isWhatsAppConfigured, getWhatsAppDestinationNumber } from './config/env.js';
+import path from 'path';
+import fs from 'fs';
+import { env, isWhatsAppConfigured, getWhatsAppDestinationNumber, isAdminKeyConfigured } from './config/env.js';
 import apiRouter from './routes/index.js';
 import enquiryRoutes from './routes/enquiry.routes.js';
 import { errorHandler } from './middleware/error.middleware.js';
@@ -18,25 +20,38 @@ export const createApp = (): Application => {
   app.use(helmet());
 
   // CORS Configuration
-  const allowedOrigins = [
-    env.FRONTEND_URL,
+  const configuredOrigins = (env.FRONTEND_URL || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
+  const defaultLocalOrigins = [
     'http://localhost:5173',
+    'http://localhost:5174',
     'http://localhost:3000',
     'http://127.0.0.1:5173',
+    'http://127.0.0.1:5174',
   ];
+
+  const allowedOrigins = Array.from(new Set([...configuredOrigins, ...defaultLocalOrigins]));
 
   app.use(
     cors({
       origin: (origin, callback) => {
-        // Allow requests with no origin (like mobile apps, curl, postman)
-        if (!origin || allowedOrigins.includes(origin) || env.NODE_ENV === 'development') {
+        // Allow requests with no origin or matching configured/local/vercel domains
+        if (
+          !origin ||
+          allowedOrigins.includes(origin) ||
+          origin.endsWith('.vercel.app') ||
+          env.NODE_ENV === 'development'
+        ) {
           callback(null, true);
         } else {
           callback(new Error(`CORS origin ${origin} not allowed`));
         }
       },
       methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'x-admin-key', 'x-api-key'],
       credentials: true,
     })
   );
@@ -47,14 +62,26 @@ export const createApp = (): Application => {
   // Cookie Parsing Middleware
   app.use(cookieParser());
 
-  // Body Parsing Middleware with request size limits
-  app.use(express.json({ limit: '10kb' }));
-  app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+  // Increase limit for base64 image uploads
+  app.use(express.json({ limit: '25mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '25mb' }));
+
+  // Static Images Serving (serves all real property photos and uploads)
+  let frontendImagesPath = path.resolve(process.cwd(), '../Frontend/public/images');
+  if (!fs.existsSync(frontendImagesPath)) {
+    frontendImagesPath = path.resolve(process.cwd(), 'public/images');
+  }
+  const uploadsDir = path.join(frontendImagesPath, 'uploads');
+  if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+  app.use('/images', express.static(frontendImagesPath));
 
   // Direct Enquiry Endpoints
   app.use('/api/enquiry', enquiryRoutes);
 
-  // Versioned API Routes
+  // API Routes (mounted under both /api and /api/v1 for backwards/version compatibility)
+  app.use('/api', apiRouter);
   app.use('/api/v1', apiRouter);
 
 
@@ -82,6 +109,12 @@ const startServer = async () => {
     logger.info('ℹ️ WhatsApp Cloud API credentials not full set in .env. Operating in dev simulation mode.');
   } else {
     logger.info('🟢 WhatsApp Integration Status: CONFIGURED & READY');
+  }
+
+  if (isAdminKeyConfigured()) {
+    logger.info('🔐 Admin API Key Status: CONFIGURED & ACTIVE');
+  } else {
+    logger.warn('⚠️ ADMIN_API_KEY is not set in environment variables. Protected admin routes will reject requests with 500 error.');
   }
 
   const server = app.listen(env.PORT, () => {
