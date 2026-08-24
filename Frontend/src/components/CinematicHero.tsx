@@ -53,6 +53,10 @@ export const CinematicHero: React.FC = () => {
     goTo((current + 1) % slides.length);
   }, [current, goTo, slides.length]);
 
+  const goPrev = useCallback(() => {
+    goTo((current - 1 + slides.length) % slides.length);
+  }, [current, goTo, slides.length]);
+
   // Fast continuous auto-cycle
   useEffect(() => {
     intervalRef.current = setInterval(() => {
@@ -61,11 +65,37 @@ export const CinematicHero: React.FC = () => {
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
   }, [goNext]);
 
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+    setTouchEnd(null);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const minSwipeDistance = 45;
+    if (distance > minSwipeDistance) {
+      goNext();
+    } else if (distance < -minSwipeDistance) {
+      goPrev();
+    }
+  };
+
   return (
     <section
       className="taj-hero"
       id="home"
       aria-label={settings.hotelName || "NAMO Hotel & Travel"}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
     >
       {/* Slides */}
       <div className="taj-hero__slides">

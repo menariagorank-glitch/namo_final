@@ -108,14 +108,16 @@ export const PackagesPage: React.FC = () => {
           gap: '0.4rem',
           marginBottom: '1.25rem',
           overflowX: 'auto',
-          paddingBottom: '0.25rem',
+          paddingBottom: '0.35rem',
+          WebkitOverflowScrolling: 'touch',
+          scrollbarWidth: 'none',
         }}
       >
         <button
           type="button"
           onClick={() => setSelectedHotelSlug('all')}
           className={`btn btn-sm ${selectedHotelSlug === 'all' ? 'btn-primary' : 'btn-secondary'}`}
-          style={{ borderRadius: 'var(--radius-full)' }}
+          style={{ borderRadius: 'var(--radius-full)', flexShrink: 0 }}
         >
           <span>All Properties ({packages.length})</span>
         </button>

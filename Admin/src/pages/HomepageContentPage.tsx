@@ -147,11 +147,22 @@ export const HomepageContentPage: React.FC = () => {
       </div>
 
       {/* Editor Tab Navigation */}
-      <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.5rem', overflowX: 'auto' }}>
+      <div
+        style={{
+          display: 'flex',
+          gap: '0.5rem',
+          marginBottom: '1.5rem',
+          overflowX: 'auto',
+          paddingBottom: '0.35rem',
+          WebkitOverflowScrolling: 'touch',
+          scrollbarWidth: 'none',
+        }}
+      >
         <button
           type="button"
           className={`btn btn-sm ${activeTab === 'hero' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('hero')}
+          style={{ flexShrink: 0 }}
         >
           Hero & Slides
         </button>
@@ -159,6 +170,7 @@ export const HomepageContentPage: React.FC = () => {
           type="button"
           className={`btn btn-sm ${activeTab === 'about' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('about')}
+          style={{ flexShrink: 0 }}
         >
           About Brand Story
         </button>
@@ -166,6 +178,7 @@ export const HomepageContentPage: React.FC = () => {
           type="button"
           className={`btn btn-sm ${activeTab === 'stats' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('stats')}
+          style={{ flexShrink: 0 }}
         >
           Key Metrics / Stats
         </button>
@@ -173,6 +186,7 @@ export const HomepageContentPage: React.FC = () => {
           type="button"
           className={`btn btn-sm ${activeTab === 'featured' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('featured')}
+          style={{ flexShrink: 0 }}
         >
           Featured Showcases
         </button>
@@ -180,6 +194,7 @@ export const HomepageContentPage: React.FC = () => {
           type="button"
           className={`btn btn-sm ${activeTab === 'experiences' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('experiences')}
+          style={{ flexShrink: 0 }}
         >
           Experiences ({formData.experiences?.length || 0})
         </button>

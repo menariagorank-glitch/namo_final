@@ -80,9 +80,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             <div className="sidebar-brand-sub">Management Portal</div>
           </div>
           <button
-            className="btn btn-ghost btn-icon"
-            style={{ display: 'none' }}
+            type="button"
+            className="btn btn-ghost btn-icon sidebar-close-btn"
             onClick={onClose}
+            aria-label="Close navigation"
           >
             <X size={18} />
           </button>

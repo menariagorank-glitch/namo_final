@@ -79,7 +79,7 @@ export const LoginPage: React.FC = () => {
           borderRadius: 'var(--radius-xl)',
           border: '1px solid var(--border-subtle)',
           boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
-          padding: '2.5rem 2rem',
+          padding: 'clamp(1.5rem, 5vw, 2.5rem) clamp(1rem, 4vw, 2rem)',
           position: 'relative',
           zIndex: 10,
         }}

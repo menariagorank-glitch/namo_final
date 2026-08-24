@@ -395,20 +395,55 @@ p {
 .reveal-delay-5 { transition-delay: 0.5s; }
 
 /* ============================================================
-   RESPONSIVE UTILITIES
+   RESPONSIVE UTILITIES & MOBILE OPTIMIZATIONS
    ============================================================ */
+
+html,
+body,
+#root,
+.app-layout {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  position: relative;
+}
+
+/* Base mobile input sizing to prevent iOS Safari auto-zoom */
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
 
 /* Hide/show at breakpoints */
 @media (max-width: 768px) {
   .hide-mobile { display: none !important; }
   :root {
-    --container-pad: var(--space-5);
+    --container-pad: var(--space-4);
     --section-py: var(--space-12);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-pad: 1rem;
+    --section-py: var(--space-10);
   }
 }
 
 @media (min-width: 769px) {
   .hide-desktop { display: none !important; }
+}
+
+/* Touch target helpers */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ============================================================
@@ -440,3 +475,4 @@ p {
   background: var(--color-gold);
   color: var(--color-primary);
 }
+

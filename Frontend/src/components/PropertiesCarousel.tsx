@@ -53,6 +53,29 @@ export const PropertiesCarousel: React.FC = () => {
   const prevHotel = hotels[prevIdx] || hotel;
   const nextHotel = hotels[nextIdx] || hotel;
 
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchStart(e.targetTouches[0].clientX);
+    setTouchEnd(null);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const minSwipeDistance = 45;
+    if (distance > minSwipeDistance) {
+      navigate('next');
+    } else if (distance < -minSwipeDistance) {
+      navigate('prev');
+    }
+  };
+
   return (
     <section
       className="prop-carousel"
@@ -71,7 +94,13 @@ export const PropertiesCarousel: React.FC = () => {
       </div>
 
       {/* Carousel stage */}
-      <div className="prop-carousel__stage" aria-label="Property carousel">
+      <div
+        className="prop-carousel__stage"
+        aria-label="Property carousel"
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+      >
         {/* Prev arrow */}
         <button
           className="prop-carousel__arrow prop-carousel__arrow--prev"

@@ -59,27 +59,28 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleSidebar }) => {
   return (
     <header className="admin-topbar">
       {/* Left: Menu toggle & Page Title */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', minWidth: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 0 }}>
         <button
           className="btn btn-ghost btn-icon"
           onClick={onToggleSidebar}
           aria-label="Toggle navigation"
+          style={{ flexShrink: 0 }}
         >
           <Menu size={20} />
         </button>
 
         <div style={{ minWidth: 0 }}>
-          <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <h2 style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {getPageTitle()}
           </h2>
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+          <div className="hide-mobile" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
             {activeHotel ? `Managing ${activeHotel.city} Location` : 'All 5 Luxury Properties'}
           </div>
         </div>
       </div>
 
       {/* Center/Right: Property Selector & Actions */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
         {/* Prominent Property Switcher */}
         <div style={{ position: 'relative' }} ref={dropdownRef}>
           <button
@@ -89,33 +90,22 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleSidebar }) => {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.45rem 0.85rem',
+              gap: '0.35rem',
+              padding: '0.4rem 0.65rem',
               borderRadius: 'var(--radius-full)',
               border: activeHotel ? '1px solid var(--accent-gold)' : '1px solid var(--border-medium)',
               backgroundColor: activeHotel ? 'var(--accent-gold-subtle)' : '#ffffff',
               color: activeHotel ? 'var(--accent-gold-light)' : 'var(--text-primary)',
               fontWeight: 600,
+              fontSize: '0.8rem',
             }}
+            aria-label="Select property"
           >
-            <Building2 size={15} color="var(--accent-gold)" />
-            <span style={{ maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              {activeHotel ? activeHotel.name : 'All Properties'}
+            <Building2 size={14} color="var(--accent-gold)" />
+            <span style={{ maxWidth: '120px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {activeHotel ? activeHotel.name : 'Properties'}
             </span>
-            {activeHotel && (
-              <span
-                style={{
-                  fontSize: '0.68rem',
-                  backgroundColor: 'var(--accent-gold)',
-                  color: '#fff',
-                  padding: '0.1rem 0.4rem',
-                  borderRadius: '999px',
-                }}
-              >
-                {activeHotel.city}
-              </span>
-            )}
-            <ChevronDown size={14} />
+            <ChevronDown size={13} />
           </button>
 
           {/* Property Dropdown Menu */}
@@ -125,7 +115,9 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleSidebar }) => {
                 position: 'absolute',
                 top: 'calc(100% + 6px)',
                 right: 0,
-                width: '310px',
+                width: 'min(310px, calc(100vw - 1.5rem))',
+                maxHeight: '80vh',
+                overflowY: 'auto',
                 backgroundColor: '#ffffff',
                 borderRadius: 'var(--radius-lg)',
                 border: '1px solid var(--border-subtle)',
@@ -173,7 +165,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleSidebar }) => {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                   <Building2 size={16} color="var(--text-muted)" />
-                  <span>All Properties (Global Overview)</span>
+                  <span>All Properties (Global)</span>
                 </div>
                 {selectedHotelSlug === 'all' && <Check size={16} color="var(--accent-gold)" />}
               </button>
@@ -235,8 +227,8 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleSidebar }) => {
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '0.4rem',
-            padding: '0.35rem 0.75rem',
+            gap: '0.35rem',
+            padding: '0.35rem 0.55rem',
             borderRadius: '999px',
             fontSize: '0.75rem',
             fontWeight: 600,
@@ -247,7 +239,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleSidebar }) => {
           title="Backend API Connected"
         >
           <Database size={13} />
-          <span>Live API</span>
+          <span className="hide-mobile">Live API</span>
         </Link>
 
         {/* Refresh button */}
@@ -257,8 +249,9 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleSidebar }) => {
           disabled={isLoading}
           title="Refresh Data"
           aria-label="Refresh data"
+          style={{ width: '32px', height: '32px' }}
         >
-          <RefreshCw size={15} className={isLoading ? 'spinner' : ''} />
+          <RefreshCw size={14} className={isLoading ? 'spinner' : ''} />
         </button>
 
         {/* View on Public Website Button */}
@@ -267,11 +260,12 @@ export const Topbar: React.FC<TopbarProps> = ({ onToggleSidebar }) => {
           target="_blank"
           rel="noreferrer"
           className="btn btn-secondary btn-sm"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--text-secondary)' }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', padding: '0.35rem 0.55rem', color: 'var(--text-secondary)' }}
           title="Open page on public website"
+          aria-label="View public website"
         >
           <ExternalLink size={14} />
-          <span style={{ fontSize: '0.8rem' }}>View Website</span>
+          <span className="hide-mobile" style={{ fontSize: '0.8rem' }}>View</span>
         </a>
       </div>
     </header>

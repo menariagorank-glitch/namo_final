@@ -1650,6 +1650,40 @@ a.taj-contact-pod:hover {
   color: var(--color-primary);
 }
 
+@media (max-width: 768px) {
+  .globe-mount {
+    height: 360px;
+  }
+  .taj-globe-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+  .taj-globe-card__media {
+    width: 100%;
+    height: 160px;
+  }
+  .taj-globe-card__title {
+    font-size: 1.2rem;
+  }
+  .taj-globe-hint {
+    font-size: 0.825rem;
+    padding: 0.6rem 0.85rem;
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .globe-mount {
+    height: 310px;
+  }
+  .taj-globe-card__media {
+    height: 140px;
+  }
+}
+
 /* ==========================================================================
    HOTEL DETAIL PAGE (TAJ INSPIRED DESIGN SYSTEM)
    ========================================================================== */
@@ -2162,7 +2196,7 @@ a.taj-contact-pod:hover {
 
 .taj-premium-card {
   background: #fff;
-  border-radius: 0;
+  border-radius: 4px;
   border: 1px solid rgba(230,85,18,0.2);
   padding: 1rem;
 }
@@ -2172,4 +2206,75 @@ a.taj-contact-pod:hover {
   padding: 2rem;
   display: flex;
   flex-direction: column;
+}
+
+/* ==========================================================================
+   HOTEL DETAIL PAGE MOBILE OPTIMIZATIONS
+   ========================================================================== */
+@media (max-width: 768px) {
+  .taj-detail-hero {
+    height: 55vh;
+    min-height: 420px;
+    padding-bottom: 2.5rem;
+  }
+  .taj-detail-hero__title {
+    font-size: clamp(2rem, 7vw, 3.2rem);
+    line-height: 1.18;
+    margin-bottom: 0.75rem;
+  }
+  .taj-detail-hero__location {
+    font-size: 0.9rem;
+  }
+  .taj-breadcrumb {
+    font-size: 0.68rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+  }
+  .taj-contact-card {
+    padding: 1.75rem 1.25rem;
+  }
+  .taj-contact-card h3 {
+    font-size: 1.6rem;
+  }
+  .taj-map-container iframe {
+    height: 260px;
+  }
+  .taj-quick-info {
+    padding: 1.5rem 1.25rem;
+  }
+  .taj-premium-card {
+    padding: 0.75rem;
+  }
+  .taj-premium-card__inner {
+    padding: 1.5rem 1rem;
+  }
+  .taj-card__title {
+    font-size: 1.45rem;
+  }
+  .taj-highlights {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .taj-amenities-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+  }
+  .taj-amenity-item {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .taj-detail-hero {
+    height: 60vh;
+    min-height: 380px;
+    padding-bottom: 2rem;
+  }
+  .taj-contact-card {
+    padding: 1.25rem 0.85rem;
+  }
+  .taj-amenities-grid {
+    grid-template-columns: 1fr;
+  }
 }
